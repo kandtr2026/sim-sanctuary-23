@@ -287,3 +287,4 @@ Content-Type: application/json
 bật automation. Secret hiện tại (tạo 31/08/2026 để nghiệm thu) do agent quản lý —
 khi chủ shop muốn tự quản, xoá và tạo lại bằng `npx vercel env add ORDERS_WEBHOOK_SECRET production`.
 
+- 29/11/2026 autopilot: KC120/PT90/MXH120 (blog_posts DB) đổi meta_title dạng 'X là gói gì? giá, data, cú pháp' + đoạn 'Trả lời nhanh' đầu bài (fact mobifone.vn 29/11). Baseline GSC 7d 21–27/11: KC120 58 imp pos 8.3, PT90 36 imp pos 8.8, MXH120 25 imp pos 7.4, 0 click. Backup /root/backups/chonso_bp_goi-*_20261129.json. Re-check ~06/12.
