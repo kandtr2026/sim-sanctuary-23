@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CalendarDays } from "lucide-react";
 import LeadMagnetCta from "@/components/LeadMagnetCta";
+import LocalServiceLinks from "@/components/LocalServiceLinks";
 import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { getPostBySlug, getPublishedPosts } from "@/lib/blogPosts";
 import { coverForCategory, TIN_TUC_ARTICLES } from "@/content/tinTucArticles";
@@ -185,6 +186,10 @@ export default async function BlogPostPage({
               </div>
             </section>
           ) : null}
+
+          {/* Link nội bộ sang cụm trang Q7 (đang "Discovered - not indexed"):
+              bài gói cước KC120/PT90/MXH120 đã index + được cào thường xuyên. */}
+          <LocalServiceLinks className="mt-10" />
         </article>
       </main>
 
