@@ -34,11 +34,11 @@ export const faqData = [
   {
     question: 'Làm sao để khiếu nại / góp ý?',
     answer:
-      'Quý khách vui lòng gọi hotline 0933.686.666 (8:00 – 21:00 hàng ngày), nhắn Zalo 0933.686.666 hoặc gửi email hotro@chonsomobifone.com.',
+      'Quý khách vui lòng gọi hotline 0933.686.666 (T2–T7: 8:00–17:00, CN nghỉ), nhắn Zalo 0933.686.666 hoặc gửi email hotro@chonsomobifone.com.',
   },
   {
     question: 'Địa chỉ cửa hàng ở đâu?',
-    answer: 'Cửa hàng tại 43A Đường số 9, Phường Tân Hưng, TP. Hồ Chí Minh, mở cửa 8:00 – 21:00 hàng ngày.',
+    answer: 'Cửa hàng tại 43A Đường số 9, Phường Tân Hưng, TP. Hồ Chí Minh. T2–T7: 8:00–17:00 (CN nghỉ).',
   },
   {
     question: 'Thời gian giao hàng là bao lâu?',

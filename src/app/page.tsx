@@ -18,7 +18,7 @@ import { conLink229K } from "@/lib/kho229k";
 // được Google index nên thêm tín hiệu cửa hàng Quận 7 vào snippet trang chủ.
 const TITLE = "SIM Mobifone số đẹp – 30 phút giao toàn quốc | Cửa hàng Quận 7";
 const DESCRIPTION =
-  "Kho SIM Mobifone hơn 49.000 số: tứ quý, tam hoa, thần tài, phong thủy, năm sinh, giá niêm yết công khai. Cửa hàng MobiFone Quận 7: 43A Đường số 9, P. Tân Hưng, mở 8:00–21:00.";
+  "Kho SIM Mobifone hơn 49.000 số: tứ quý, tam hoa, thần tài, phong thủy, năm sinh, giá niêm yết công khai. Cửa hàng MobiFone Quận 7: 43A Đường số 9, P. Tân Hưng. T2–T7: 8:00–17:00 (CN nghỉ).";
 const CANONICAL = "https://www.chonsomobifone.com/";
 // Chip nổi dưới H1. Repo không có hằng số địa chỉ dùng chung ở dạng "P. Tân Hưng"
 // (các nơi khác viết "Phường Tân Hưng" và là const cục bộ) nên giữ nguyên chữ đã duyệt.

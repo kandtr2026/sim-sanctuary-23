@@ -262,14 +262,14 @@ describe("MenhMucSearchGrid — trang /sim-theo-menh", () => {
     expect(urls[0].searchParams.get("gia")).toBe("5-10");
     const total = locSimMenhGia(KHO, "theo", "Thổ", [3]).length;
     expect(await screen.findByText(new RegExp(`${total} số hợp mệnh Thổ giá 5–10 triệu`))).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "5 - 10 triệu" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "5.000.000đ / 10.000.000đ" })).toHaveAttribute("aria-pressed", "true");
   });
 
   it("bấm nút giá: ghi ?gia= lên URL; bấm Tất cả giá thì gỡ", async () => {
     const urls = stubFetch();
     const { default: MenhMucSearchGrid } = await import("@/components/MenhMucSearchGrid");
     render(withQuery(createElement(MenhMucSearchGrid, { initial: initialTho, hanh: "Thổ", hanhSlug: "tho" })));
-    fireEvent.click(screen.getByRole("button", { name: "Trên 50 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trên 50.000.000đ" }));
     expect(window.location.search).toBe("?gia=tren-50");
     await waitFor(() => expect(urls.length).toBe(1));
     expect(urls[0].searchParams.get("gia")).toBe("tren-50");
@@ -301,7 +301,7 @@ describe("MenhGiaSection — trang /sim-hop-menh", () => {
     const urls = stubFetch();
     render(el());
     expect(screen.getByTestId("bang-server")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "5 - 10 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "5.000.000đ / 10.000.000đ" }));
     expect(screen.queryByTestId("bang-server")).toBeNull();
     await waitFor(() => expect(urls.length).toBe(1));
     expect(urls[0].searchParams.get("kieu")).toBe("hop");

@@ -502,15 +502,15 @@ export const searchSIM = (sim: NormalizedSIM, query: string): boolean => {
 
 // Price range presets
 export const PRICE_RANGES = [
-  { label: 'Dưới 1 triệu', min: 0, max: 999999 },
-  { label: '1 - 3 triệu', min: 1000000, max: 2999999 },
-  { label: '3 - 5 triệu', min: 3000000, max: 4999999 },
-  { label: '5 - 10 triệu', min: 5000000, max: 9999999 },
-  { label: '10 - 50 triệu', min: 10000000, max: 49999999 },
-  { label: '50 - 100 triệu', min: 50000000, max: 99999999 },
-  { label: '100 - 200 triệu', min: 100000000, max: 199999999 },
-  { label: '200 - 500 triệu', min: 200000000, max: 499999999 },
-  { label: 'Trên 500 triệu', min: 500000000, max: Infinity }
+  { label: 'Dưới 1.000.000đ', min: 0, max: 999999 },
+  { label: '1.000.000đ / 3.000.000đ', min: 1000000, max: 2999999 },
+  { label: '3.000.000đ / 5.000.000đ', min: 3000000, max: 4999999 },
+  { label: '5.000.000đ / 10.000.000đ', min: 5000000, max: 9999999 },
+  { label: '10.000.000đ / 50.000.000đ', min: 10000000, max: 49999999 },
+  { label: '50.000.000đ / 100.000.000đ', min: 50000000, max: 99999999 },
+  { label: '100.000.000đ / 200.000.000đ', min: 100000000, max: 199999999 },
+  { label: '200.000.000đ / 500.000.000đ', min: 200000000, max: 499999999 },
+  { label: 'Trên 500.000.000đ', min: 500000000, max: Infinity }
 ];
 
 // Quick suffix presets

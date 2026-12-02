@@ -30,7 +30,7 @@ export default function LocalServiceLinks({ className = "" }: { className?: stri
       </h2>
       <p className="mb-3 text-sm leading-relaxed text-muted-foreground">
         Quý khách ở Quận 7 (Tân Hưng, Him Lam, Phú Mỹ Hưng) có thể ghé 43A Đường số 9, P. Tân Hưng
-        để xem SIM, đăng ký chính chủ, đổi eSIM hoặc làm lại SIM. Mở cửa 8:00–21:00 hằng ngày.
+        để xem SIM, đăng ký chính chủ, đổi eSIM hoặc làm lại SIM. T2–T7: 8:00–17:00 (CN nghỉ).
       </p>
       <ul className="flex flex-wrap gap-2 text-sm">
         {LINKS.map((l) => (

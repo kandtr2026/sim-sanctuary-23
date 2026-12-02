@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import { articleOgImages } from "@/lib/articleSeo";
 
 const TITLE = "0708 Là Mạng Gì? 0708 Là MobiFone — Đổi Từ 01208";
 const DESCRIPTION =
   "Trả lời nhanh: 0708 là đầu số MobiFone, đổi từ 01208 sau năm 2018. Xem ý nghĩa 0708 và kho SIM 0708 MobiFone giá niêm yết, đăng ký chính chủ.";
 const PATH = "/tin-tuc/0708-la-mang-gi";
+const _og = articleOgImages("0708-la-mang-gi");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -16,7 +18,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://www.chonsomobifone.com${PATH}`,
+    images: _og.openGraph,
   },
+  twitter: _og.twitter,
 };
 
 const FAQ_ITEMS = [

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import { articleOgImages } from "@/lib/articleSeo";
 
 const TITLE = "Cách Tránh Mất Tiền Oan Khi Mua Sim Số Đẹp";
 const DESCRIPTION =
   "Quy tắc vàng khi mua SIM số đẹp: không thanh toán 100% trước, kiểm tra hoạt động, cảnh giác sim giá rẻ bất ngờ, kiểm tra TTTB 1414.";
 const PATH = "/tin-tuc/cach-tranh-mat-tien-oan-khi-mua-sim-so-dep";
+const _og = articleOgImages("cach-tranh-mat-tien-oan-khi-mua-sim-so-dep");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,7 +20,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://www.chonsomobifone.com${PATH}`,
+    images: _og.openGraph,
   },
+  twitter: _og.twitter,
 };
 
 export default function TinTucBai5Page() {

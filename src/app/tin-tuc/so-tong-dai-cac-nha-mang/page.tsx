@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import { articleOgImages } from "@/lib/articleSeo";
 
 const TITLE = "Số Tổng Đài Mobifone, Vinaphone, Viettel, Gmobile Mới Nhất";
 const DESCRIPTION =
   "Danh sách số tổng đài chăm sóc khách hàng của các nhà mạng Mobifone, Vinaphone, Viettel, Gmobile cập nhật mới nhất.";
 const PATH = "/tin-tuc/so-tong-dai-cac-nha-mang";
+const _og = articleOgImages("so-tong-dai-cac-nha-mang");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -17,7 +19,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://www.chonsomobifone.com${PATH}`,
+    images: _og.openGraph,
   },
+  twitter: _og.twitter,
 };
 
 export default function TinTucBai2Page() {

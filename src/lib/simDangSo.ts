@@ -207,10 +207,10 @@ export const getTagTail4Groups = async (tag: string, limit = 12): Promise<TailGr
 // dễ thành trang rác trong chỉ mục. Dải rẻ nhất được dẫn sang /mua-sim-gia-re
 // (kho khuyến mãi đồng giá) thay vì mở thêm một trang mỏng.
 const BAND_SLUG_TO_LABEL: { slug: string; label: string }[] = [
-  { slug: "1-3-trieu", label: "1 - 3 triệu" },
-  { slug: "3-5-trieu", label: "3 - 5 triệu" },
-  { slug: "5-10-trieu", label: "5 - 10 triệu" },
-  { slug: "10-50-trieu", label: "10 - 50 triệu" },
+  { slug: "1-3-trieu", label: "1.000.000đ / 3.000.000đ" },
+  { slug: "3-5-trieu", label: "3.000.000đ / 5.000.000đ" },
+  { slug: "5-10-trieu", label: "5.000.000đ / 10.000.000đ" },
+  { slug: "10-50-trieu", label: "10.000.000đ / 50.000.000đ" },
 ];
 
 export const PRICE_BAND_SLUGS = BAND_SLUG_TO_LABEL.map((b) => b.slug);

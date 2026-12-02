@@ -2,6 +2,15 @@ import type { Metadata } from "next";
 import { BASE_URL } from "@/lib/seo";
 import { getArticle, type TinTucArticle } from "@/content/tinTucArticles";
 
+const DEFAULT_OG = { url: `${BASE_URL}/share-banner.png?v=999`, width: 1200, height: 630 };
+
+/** OG image object cho một bài từ sổ đăng ký (cover có → dùng, không → ảnh OG mặc định site). */
+function ogImageFor(article: TinTucArticle) {
+  return article.cover
+    ? { url: `${BASE_URL}${article.cover.src}`, width: article.cover.width, height: article.cover.height }
+    : DEFAULT_OG;
+}
+
 /**
  * Metadata cho một trang bài /tin-tuc viết cứng trong repo.
  *
@@ -15,9 +24,7 @@ export function articleMetadata(slugOrArticle: string | TinTucArticle): Metadata
   const article =
     typeof slugOrArticle === "string" ? getArticle(slugOrArticle) : slugOrArticle;
   const url = `${BASE_URL}/tin-tuc/${article.slug}`;
-  const ogImage = article.cover
-    ? { url: `${BASE_URL}${article.cover.src}`, width: article.cover.width, height: article.cover.height }
-    : { url: `${BASE_URL}/share-banner.png?v=999`, width: 1200, height: 630 };
+  const ogImage = ogImageFor(article);
 
   return {
     title: { absolute: article.title },
@@ -32,5 +39,25 @@ export function articleMetadata(slugOrArticle: string | TinTucArticle): Metadata
       publishedTime: article.datePublished,
       modifiedTime: article.dateModified,
     },
+    twitter: {
+      card: "summary_large_image",
+      title: article.title,
+      description: article.description,
+      images: [ogImage.url],
+    },
+  };
+}
+
+/**
+ * OG + twitter images cho bài legacy (giữ metadata riêng, chỉ cần thêm ảnh).
+ * Dùng: `openGraph: { ...existing, images: articleOgImages(slug).openGraph },
+ *        twitter: articleOgImages(slug).twitter`
+ */
+export function articleOgImages(slug: string) {
+  const article = getArticle(slug);
+  const img = ogImageFor(article);
+  return {
+    openGraph: [img],
+    twitter: { card: "summary_large_image" as const, images: [img.url] },
   };
 }

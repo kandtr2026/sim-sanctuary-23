@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import { articleOgImages } from "@/lib/articleSeo";
 
 const TITLE = "Ý Nghĩa Số Điện Thoại – Sim Số Như Thế Nào Là Đẹp?";
 const DESCRIPTION =
   "Ý nghĩa số điện thoại và cách nhận biết một SIM số đẹp: quy tắc âm dương, ngũ hành, các dạng đầu số và đuôi số quý.";
 const PATH = "/tin-tuc/y-nghia-sim-so-dep";
+const _og = articleOgImages("y-nghia-sim-so-dep");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,7 +20,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://www.chonsomobifone.com${PATH}`,
+    images: _og.openGraph,
   },
+  twitter: _og.twitter,
 };
 
 export default function TinTucBai1Page() {

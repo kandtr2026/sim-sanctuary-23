@@ -60,10 +60,9 @@ const STORE_JSON_LD = {
       "Thursday",
       "Friday",
       "Saturday",
-      "Sunday",
     ],
     opens: "08:00",
-    closes: "21:00",
+    closes: "17:00",
   },
   sameAs: [
     STORE_MAPS_URL,
