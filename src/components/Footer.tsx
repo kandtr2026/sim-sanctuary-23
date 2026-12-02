@@ -169,7 +169,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-gold flex-shrink-0" />
-                <span>8:00 - 21:00 hàng ngày</span>
+                <span>T2–T7: 8:00–17:00 (CN nghỉ)</span>
               </li>
             </ul>
 

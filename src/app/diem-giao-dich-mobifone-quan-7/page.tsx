@@ -23,7 +23,7 @@ import { BASE_URL, buildBreadcrumb } from "@/lib/seo";
 export const revalidate = 300;
 
 const TITLE = "Đại Lý MobiFone Quận 7 Gần Đây — 43A Đường Số 9, P. Tân Hưng";
-const DESCRIPTION = "Đại lý & điểm giao dịch MobiFone Quận 7 gần đây tại 43A Đường số 9, Phường Tân Hưng. Mở cửa 8:00 - 21:00 hàng ngày. Đổi eSIM 5 phút, đăng ký chính chủ, cấp lại SIM, kho SIM số đẹp MobiFone chính hãng.";
+const DESCRIPTION = "Đại lý & điểm giao dịch MobiFone Quận 7 gần đây tại 43A Đường số 9, Phường Tân Hưng. T2–T7: 8:00–17:00 (CN nghỉ). Đổi eSIM 5 phút, đăng ký chính chủ, cấp lại SIM, kho SIM số đẹp MobiFone chính hãng.";
 const CANONICAL = `${BASE_URL}/diem-giao-dich-mobifone-quan-7`;
 
 export const metadata: Metadata = {
@@ -88,8 +88,8 @@ const FAQ_ITEMS = [
     a: "Có. Đại lý MobiFone Quận 7 — Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng hỗ trợ đổi eSIM, cấp lại SIM, chuẩn hóa thông tin chính chủ và mua SIM số đẹp MobiFone tại quầy. Khách ở Tân Hưng, Him Lam, Phú Mỹ Hưng, Nhà Bè có thể ghé trực tiếp hoặc bấm Google Maps để chỉ đường nhanh.",
   },
   {
-    q: "Cửa hàng mở cửa những khung giờ nào, có làm việc Thứ 7 & Chủ Nhật không?",
-    a: "Điểm giao dịch mở cửa phục vụ từ 8:00 đến 21:00 tất cả các ngày trong tuần (từ Thứ Hai đến Chủ Nhật, không nghỉ trưa) để quý khách tiện ghé xử lý dịch vụ ngoài giờ hành chính.",
+    q: "Cửa hàng mở cửa những khung giờ nào, Thứ 7 có làm việc không?",
+    a: "Điểm giao dịch mở cửa từ Thứ Hai đến Thứ Bảy, 8:00–17:00. Chủ Nhật nghỉ.",
   },
   {
     q: "Khi đi làm lại SIM hoặc đăng ký chính chủ cần mang theo giấy tờ gì?",
@@ -129,9 +129,9 @@ const LOCAL_BUSINESS_JSON_LD = {
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       "opens": "08:00",
-      "closes": "21:00"
+      "closes": "17:00"
     }
   ],
   "sameAs": [
@@ -211,13 +211,13 @@ export default function DiemGiaoDichQuan7Page() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-gold flex-shrink-0" />
-                    <span>Mở cửa: 8:00 – 21:00 (Cả T7 & CN)</span>
+                    <span>Mở cửa: T2–T7: 8:00–17:00 (CN nghỉ)</span>
                   </div>
                 </div>
 
                 <div className="mt-4 rounded-2xl border border-gold/30 bg-gold/10 p-4 text-sm leading-6 text-body">
                   <p className="font-semibold text-foreground">
-                    Đang ở Him Lam, Tân Hưng, Phú Mỹ Hưng hoặc Nhà Bè và cần tìm <strong>MobiFone gần đây</strong>? Hãy ghé Nam Khang trước 21:00 để xử lý nhanh tại quầy.
+                    Đang ở Him Lam, Tân Hưng, Phú Mỹ Hưng hoặc Nhà Bè và cần tìm <strong>MobiFone gần đây</strong>? Hãy ghé Nam Khang trong giờ làm việc (T2–T7: 8:00–17:00) để xử lý nhanh tại quầy.
                   </p>
                   <ul className="mt-2 list-disc space-y-1 pl-5 text-muted-foreground">
                     <li><strong>Đổi eSIM MobiFone Quận 7</strong>: quét QR, kích hoạt trong 3–5 phút.</li>
@@ -332,7 +332,7 @@ export default function DiemGiaoDichQuan7Page() {
                       <strong className="text-foreground">Chỉ dẫn vị trí:</strong> Đại lý MobiFone gần đây cho khu Him Lam, Tân Hưng, Phú Mỹ Hưng và Nhà Bè; nằm trên Đường số 9 (gần đường Phan Huy Thực và đường Trần Xuân Soạn). Tuyến đường rộng thông thoáng, ô tô và xe máy đậu đỗ thuận tiện.
                     </p>
                     <p>
-                      <strong className="text-foreground">Giờ làm việc:</strong> 8:00 – 21:00 hàng ngày (kể cả Thứ Bảy, Chủ Nhật và ngày lễ).
+                      <strong className="text-foreground">Giờ làm việc:</strong> T2–T7: 8:00–17:00 (Chủ Nhật nghỉ).
                     </p>
                     <p>
                       <strong className="text-foreground">Hotline hỗ trợ:</strong>{" "}

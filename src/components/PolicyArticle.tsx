@@ -191,7 +191,7 @@ export const POLICY_DOCS: Record<string, PolicyDoc> = {
       { type: "h2", text: "7. Hỗ trợ" },
       {
         type: "p",
-        text: `Đơn hàng chậm trễ hoặc phát sinh sự cố, vui lòng gọi hotline ${HOTLINE} (8:00 – 21:00 hàng ngày) hoặc email ${EMAIL} để được xử lý.`,
+        text: `Đơn hàng chậm trễ hoặc phát sinh sự cố, vui lòng gọi hotline ${HOTLINE} (T2–T7: 8:00–17:00, CN nghỉ) hoặc email ${EMAIL} để được xử lý.`,
       },
     ],
   },
