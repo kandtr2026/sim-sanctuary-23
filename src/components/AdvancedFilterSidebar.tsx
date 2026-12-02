@@ -251,29 +251,8 @@ const AdvancedFilterSidebar = ({
         </div>
       </FilterSection>
 
-      {/* Network Filter */}
-      <FilterSection title="SIM theo mạng">
-        <div className={listCls}>
-          <p className={`text-[9px] max-md:text-[8px] text-muted-foreground ${isDrawer ? 'col-span-2 mb-0.5 text-[11px] max-md:text-[11px]' : 'mb-1 max-md:mb-0.5'}`}>
-            {filters.selectedNetworks.length === 0
-              ? '✓ Hiển thị tất cả mạng'
-              : 'Nhấn để bỏ chọn mạng'}
-          </p>
-          {NETWORKS_UI.map(network => {
-            const active = filters.selectedNetworks.includes(network);
-            return (
-              <button
-                key={network}
-                onClick={() => onToggleNetwork(network)}
-                className={chip(active, true)}
-              >
-                {network}
-                <span className={countCls(active)}>{fmtCount(networkCounts[network])}</span>
-              </button>
-            );
-          })}
-        </div>
-      </FilterSection>
+      {/* Network Filter — ẩn UI vì site chỉ bán MobiFone. Giữ dữ liệu/logic để
+          không phá interface props, chỉ không render khối lọc mạng. */}
     </aside>
   );
 };
