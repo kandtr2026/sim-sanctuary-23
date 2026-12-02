@@ -171,7 +171,7 @@ export default async function SimDetailPage({ params }: Props) {
 
   return (
     <>
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background pb-[calc(var(--sticky-cta-height)+16px)] md:pb-0">
         {/* ── Hero: số + giá + CTA ─────────────────────────────────────────── */}
         <section className="relative bg-gradient-to-b from-primary via-primary-dark to-primary text-primary-foreground">
           <div className="container mx-auto px-4 py-8 md:py-10">
@@ -226,7 +226,7 @@ export default async function SimDetailPage({ params }: Props) {
             </div>
 
             {/* CTA: Zalo-first + gọi */}
-            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+            <div id="sim-hero-cta" className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
               <a
                 href={zaloHref}
                 target="_blank"
