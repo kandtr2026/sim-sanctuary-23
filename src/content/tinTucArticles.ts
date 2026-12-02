@@ -67,7 +67,7 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
       "089 là đầu số MobiFone 10 chữ số, được nhiều khách chọn vì ngắn, dễ nhớ. Xem cách chọn SIM 089 và link kho số chính chủ.",
     category: "Đầu số",
     cover: {
-      src: "/blog/cac-dau-so-mang-mobifone-moi-nhat.webp",
+      src: "/blog/cat-dau-so.webp",
       alt: "Các đầu số MobiFone mới nhất và cách nhận biết",
       width: 1200,
       height: 675,
@@ -86,7 +86,7 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
       "0707 thuộc MobiFone, đổi từ 01207 sau quy hoạch SIM 11 số về 10 số. Bài dẫn về kho SIM 0707 giá niêm yết.",
     category: "Đầu số",
     cover: {
-      src: "/blog/cac-dau-so-mang-mobifone-moi-nhat.webp",
+      src: "/blog/cat-dau-so.webp",
       alt: "Các đầu số MobiFone mới nhất và cách nhận biết",
       width: 1200,
       height: 675,
@@ -105,7 +105,7 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
       "0706 thuộc MobiFone, đổi từ 01206 sau quy hoạch SIM 11 số về 10 số. Bài dẫn về kho SIM 0706 giá niêm yết.",
     category: "Đầu số",
     cover: {
-      src: "/blog/cac-dau-so-mang-mobifone-moi-nhat.webp",
+      src: "/blog/cat-dau-so.webp",
       alt: "Các đầu số MobiFone mới nhất và cách nhận biết",
       width: 1200,
       height: 675,
@@ -124,7 +124,7 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
       "Google Search Console đã có impression cho truy vấn “0708 là mạng gì”. Bài này trả lời nhanh 0708 thuộc MobiFone, đổi từ 01208 và dẫn về kho SIM 0708 chính chủ.",
     category: "Đầu số",
     cover: {
-      src: "/blog/cac-dau-so-mang-mobifone-moi-nhat.webp",
+      src: "/blog/cat-dau-so.webp",
       alt: "Các đầu số MobiFone mới nhất và cách nhận biết",
       width: 1200,
       height: 675,
