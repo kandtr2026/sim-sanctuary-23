@@ -41,12 +41,12 @@ const TREN_50_SLUG = "tren-50";
  */
 export const GIA_FILTERS: readonly { label: string; ranges: readonly number[] }[] = [
   { label: "Tất cả giá", ranges: [] },
-  { label: "Dưới 1 triệu", ranges: [0] },
-  { label: "1 - 3 triệu", ranges: [1] },
-  { label: "3 - 5 triệu", ranges: [2] },
-  { label: "5 - 10 triệu", ranges: [3] },
-  { label: "10 - 50 triệu", ranges: [4] },
-  { label: "Trên 50 triệu", ranges: TREN_50 },
+  { label: "Dưới 1.000.000đ", ranges: [0] },
+  { label: "1.000.000đ / 3.000.000đ", ranges: [1] },
+  { label: "3.000.000đ / 5.000.000đ", ranges: [2] },
+  { label: "5.000.000đ / 10.000.000đ", ranges: [3] },
+  { label: "10.000.000đ / 50.000.000đ", ranges: [4] },
+  { label: "Trên 50.000.000đ", ranges: TREN_50 },
 ];
 
 const SLUG_TO_RANGES: Record<string, number[]> = {

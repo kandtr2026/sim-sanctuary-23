@@ -70,13 +70,13 @@ const MUC_TIEU_OPTIONS = [
 
 const PRICE_FILTERS = [
   { label: "Tất cả giá", value: null },
-  { label: "< 1 triệu", value: "0" },
-  { label: "1 – 3 triệu", value: "1" },
-  { label: "3 – 5 triệu", value: "2" },
-  { label: "5 – 10 triệu", value: "3" },
-  { label: "10 – 50 triệu", value: "4" },
+  { label: "Dưới 1.000.000đ", value: "0" },
+  { label: "1.000.000đ / 3.000.000đ", value: "1" },
+  { label: "3.000.000đ / 5.000.000đ", value: "2" },
+  { label: "5.000.000đ / 10.000.000đ", value: "3" },
+  { label: "10.000.000đ / 50.000.000đ", value: "4" },
   // PRICE_RANGES[5] chỉ là 50–100 triệu → phải gộp 5..8 để không giấu số ≥ 100 triệu.
-  { label: "> 50 triệu", value: "5,6,7,8" },
+  { label: "Trên 50.000.000đ", value: "5,6,7,8" },
 ];
 
 const PREFIX_FILTERS = [

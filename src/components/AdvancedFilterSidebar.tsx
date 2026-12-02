@@ -158,7 +158,6 @@ const AdvancedFilterSidebar = ({
       <FilterSection title="SIM theo giá">
         <div className={listCls}>
           {PRICE_RANGES.map((range, index) => {
-            const displayLabel = range.label.replace(/\btriệu\b/gi, 'Tr');
             const active = filters.priceRanges.includes(index);
             return (
               <button
@@ -166,7 +165,7 @@ const AdvancedFilterSidebar = ({
                 onClick={() => onTogglePriceRange(index)}
                 className={chip(active, true)}
               >
-                {displayLabel}
+                {range.label}
                 <span className={countCls(active)}>{fmtCount(priceCounts[index])}</span>
               </button>
             );

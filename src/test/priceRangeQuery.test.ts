@@ -52,15 +52,15 @@ describe('PRICE_RANGES — một nguồn duy nhất', () => {
   it('giữ 9 bậc, bậc cuối mở (Infinity), nhãn hiển thị không đổi', () => {
     expect(PRICE_RANGES).toHaveLength(9);
     expect(PRICE_RANGES.map((r) => r.label)).toEqual([
-      'Dưới 1 triệu',
-      '1 - 3 triệu',
-      '3 - 5 triệu',
-      '5 - 10 triệu',
-      '10 - 50 triệu',
-      '50 - 100 triệu',
-      '100 - 200 triệu',
-      '200 - 500 triệu',
-      'Trên 500 triệu',
+      'Dưới 1.000.000đ',
+      '1.000.000đ / 3.000.000đ',
+      '3.000.000đ / 5.000.000đ',
+      '5.000.000đ / 10.000.000đ',
+      '10.000.000đ / 50.000.000đ',
+      '50.000.000đ / 100.000.000đ',
+      '100.000.000đ / 200.000.000đ',
+      '200.000.000đ / 500.000.000đ',
+      'Trên 500.000.000đ',
     ]);
     expect(PRICE_RANGES[8].min).toBe(500_000_000);
     expect(PRICE_RANGES[8].max).toBe(Infinity);

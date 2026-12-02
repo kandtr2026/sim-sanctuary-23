@@ -298,11 +298,11 @@ export function orderBirthdayMatches<T extends HasRawDigits>(
 
 export const PRICE_FILTERS = [
   { key: "all", label: "Tất cả", ranges: [] },
-  { key: "duoi-1tr", label: "Dưới 1 triệu", ranges: [0] },
-  { key: "1-3tr", label: "1 - 3 triệu", ranges: [1] },
-  { key: "3-5tr", label: "3 - 5 triệu", ranges: [2] },
-  { key: "5-10tr", label: "5 - 10 triệu", ranges: [3] },
-  { key: "tren-10tr", label: "Trên 10 triệu", ranges: [4, 5, 6, 7, 8] },
+  { key: "duoi-1tr", label: "Dưới 1.000.000đ", ranges: [0] },
+  { key: "1-3tr", label: "1.000.000đ / 3.000.000đ", ranges: [1] },
+  { key: "3-5tr", label: "3.000.000đ / 5.000.000đ", ranges: [2] },
+  { key: "5-10tr", label: "5.000.000đ / 10.000.000đ", ranges: [3] },
+  { key: "tren-10tr", label: "Trên 10.000.000đ", ranges: [4, 5, 6, 7, 8] },
 ] as const satisfies readonly { key: string; label: string; ranges: readonly number[] }[];
 
 export type PriceFilterKey = (typeof PRICE_FILTERS)[number]["key"];
