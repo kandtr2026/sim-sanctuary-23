@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import { articleOgImages } from "@/lib/articleSeo";
 
 const TITLE = "Các Đầu Số Mobifone Mới Nhất – Danh Sách Đầy Đủ & Ý Nghĩa";
 const DESCRIPTION =
   "Danh sách đầy đủ các đầu số Mobifone mới nhất: 089, 090, 093, 070, 076, 077, 078, 079. Lịch sử chuyển đổi đầu số và ý nghĩa từng đầu số.";
 const PATH = "/tin-tuc/cac-dau-so-mang-mobifone-moi-nhat";
+const _og = articleOgImages("cac-dau-so-mang-mobifone-moi-nhat");
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -18,7 +20,9 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `https://www.chonsomobifone.com${PATH}`,
+    images: _og.openGraph,
   },
+  twitter: _og.twitter,
 };
 
 export default function TinTucBai6Page() {

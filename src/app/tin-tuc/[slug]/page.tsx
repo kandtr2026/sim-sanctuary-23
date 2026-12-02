@@ -46,6 +46,12 @@ export async function generateMetadata({
       publishedTime: post.created_at,
       modifiedTime: post.updated_at,
     },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [cover.startsWith("http") ? cover : `${BASE_URL}${cover}`],
+    },
   };
 }
 
