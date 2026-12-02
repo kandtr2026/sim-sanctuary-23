@@ -9,6 +9,7 @@ import { formatTrieu } from "@/lib/simDangSo";
 import { BASE_URL, buildBreadcrumb } from "@/lib/seo";
 import { HANH_COPY, buildHanhTable, formatDigits } from "@/app/sim-hop-menh/_lib/menhContent";
 import { MENH_ANSWERS } from "@/app/sim-theo-menh/_lib/menhAnswers";
+import { ALL_YEARS, getYearInfo } from "@/app/sim-hop-tuoi/_lib/yearContent";
 import {
   nguHanhCuaSo,
   diemTongHop,
@@ -97,6 +98,11 @@ export default async function SimTheoMenhHanhPage({ params }: Props) {
     .sort((a, b) => b.pt - a.pt || a.s.price - b.s.price)
     .slice(0, 60);
   const minPrice = pool.length > 0 ? pool.reduce((m, s) => Math.min(m, s.price), Infinity) : 0;
+  // GSC 28 ngày tới 01/12/2026: query có năm sinh ("số hợp mệnh hỏa 1995" 1 click,
+  // "số điện thoại hợp mệnh thổ 1990") rơi vào trang mệnh, còn 61 trang
+  // /sim-hop-tuoi/[năm] không có link vào từ cụm này. Liệt kê năm sinh cùng mệnh nạp âm.
+  const namCungMenh = ALL_YEARS.map(getYearInfo).filter((y) => y.menh === item.hanh);
+  const namText = namCungMenh.map((y) => y.nam).join(", ");
 
   const productCollectionJsonLd = {
     "@context": "https://schema.org",
@@ -150,6 +156,14 @@ export default async function SimTheoMenhHanhPage({ params }: Props) {
       q: "Chọn SIM hợp mệnh có cần đúng cả ngày tháng năm sinh không?",
       a: "Không bắt buộc. Trang này lọc theo ngũ hành của dãy số; nếu muốn soi kỹ theo năm sinh, Quý khách có thể mở từng số để xem thêm mục hợp tuổi hoặc nhắn Zalo để được tư vấn.",
     },
+    ...(namCungMenh.length > 0
+      ? [
+          {
+            q: `Người mệnh ${item.hanh} sinh năm nào?`,
+            a: `Theo nạp âm ngũ hành (năm âm lịch), các năm sinh từ ${namCungMenh[0].nam} đến ${namCungMenh[namCungMenh.length - 1].nam} thuộc mệnh ${item.hanh} gồm: ${namText}. Người sinh tháng 1–2 dương lịch nên kiểm tra lại năm âm lịch trước khi tra.`,
+          },
+        ]
+      : []),
   ];
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -267,6 +281,26 @@ export default async function SimTheoMenhHanhPage({ params }: Props) {
           Ngũ hành của số tính theo Hà Đồ, điểm phong thủy theo Bát Cực + quẻ — mang tính tham khảo.
           Bấm vào số để xem phân tích đầy đủ, hoặc nhập năm sinh ở ô “Hợp tuổi” để soi theo mệnh bạn.
         </p>
+        {namCungMenh.length > 0 && (
+          <section className="mt-6 rounded-2xl border border-border bg-card p-5 shadow-card">
+            <h2 className="text-lg font-bold text-foreground">{`Mệnh ${item.hanh} sinh năm nào? Tra SIM hợp tuổi theo năm sinh`}</h2>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {`Theo nạp âm ngũ hành, các năm dưới đây thuộc mệnh ${item.hanh}. Bấm vào năm sinh để xem SIM MobiFone hợp tuổi kèm giá.`}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {namCungMenh.map((y) => (
+                <Link
+                  key={y.nam}
+                  href={`/sim-hop-tuoi/${y.nam}`}
+                  title={`${y.canChi} — ${y.napAm}`}
+                  className="rounded-full border border-border bg-background px-3 py-1 text-sm text-foreground transition hover:border-primary hover:text-primary"
+                >
+                  {`${y.nam} ${y.canChi}`}
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <FaqAccordion items={faqItems} title={`Hỏi đáp: mệnh ${item.hanh} hợp số gì`} className="mt-6" />
         <LocalServiceLinks className="mt-6" />
       </div>
