@@ -64,7 +64,7 @@ describe("SimNgaySinhFinder — landing /sim-ngay-thang-nam-sinh", () => {
     expect(window.location.search).toContain("q=010805");
 
     calls.length = 0;
-    fireEvent.click(screen.getByRole("button", { name: "Trên 10 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trên 10.000.000đ" }));
     await waitFor(() => expect(calls).toHaveLength(2));
     expect(calls.every((c) => c.includes("priceRanges=4%2C5%2C6%2C7%2C8"))).toBe(true);
 

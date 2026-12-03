@@ -9,7 +9,7 @@ import { normalizeSIM } from "@/lib/simUtils";
  *  - mỗi chip mục tiêu / giá / đầu số / sắp xếp gửi ĐÚNG giá trị vừa bấm
  *    (lỗi cũ: setState + setTimeout(fetchSims) → gửi giá trị cũ, trễ 1 nhịp);
  *  - "Xóa bộ lọc & Xem lại" xoá cả wildcard trong ô số;
- *  - chip "> 50 triệu" gửi 5,6,7,8; loại lịch được gửi lên (lich=dl|al);
+ *  - chip "Trên 50.000.000đ" gửi 5,6,7,8; loại lịch được gửi lên (lich=dl|al);
  *  - ngày/tháng từ URL ("05"/"03") hiện đúng trên 3 ô select, năm 2025 có trong danh sách.
  */
 
@@ -89,12 +89,12 @@ describe("SimHopTuoiTool — bộ lọc gửi đúng giá trị vừa chọn", (
     await waitFor(() => expect(urls.length).toBe(3));
     expect(last(urls).get("mucTieu")).toBe("CongDanh");
 
-    fireEvent.click(screen.getByRole("button", { name: "< 1 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dưới 1.000.000đ" }));
     await waitFor(() => expect(urls.length).toBe(4));
     expect(last(urls).get("priceRange")).toBe("0");
     expect(last(urls).get("mucTieu")).toBe("CongDanh");
 
-    fireEvent.click(screen.getByRole("button", { name: "> 50 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trên 50.000.000đ" }));
     await waitFor(() => expect(urls.length).toBe(5));
     expect(last(urls).get("priceRange")).toBe("5,6,7,8");
 
@@ -120,7 +120,7 @@ describe("SimHopTuoiTool — bộ lọc gửi đúng giá trị vừa chọn", (
 
     const input = screen.getByPlaceholderText(/Nhập 10 số/);
     fireEvent.change(input, { target: { value: "*1234567890" } });
-    fireEvent.click(screen.getByRole("button", { name: "< 1 triệu" }));
+    fireEvent.click(screen.getByRole("button", { name: "Dưới 1.000.000đ" }));
     await waitFor(() => expect(urls.length).toBe(2));
     expect(last(urls).get("soCanXem")).toBe("*1234567890");
     expect(last(urls).get("priceRange")).toBe("0");
