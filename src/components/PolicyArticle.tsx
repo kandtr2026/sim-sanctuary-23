@@ -252,6 +252,14 @@ export function PolicyArticle({ doc }: { doc: PolicyDoc }) {
           </div>
 
           <div className="mt-8 pt-6 border-t border-border flex flex-wrap gap-3">
+            {/* GSC 28d (03/12/2026): query điều hướng "chonso.mobifone" rơi vào trang
+                chính sách (/dieu-khoan-su-dung 86 imp). Đưa người tìm số sang kho SIM. */}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold text-header-bg font-semibold text-sm hover:bg-gold/90 transition-colors"
+            >
+              Chọn số MobiFone online →
+            </Link>
             <Link
               href="/thanh-toan"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-colors"
