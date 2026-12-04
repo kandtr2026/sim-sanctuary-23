@@ -123,6 +123,7 @@ export default async function SimGanhDaoPage() {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Sim Gánh Đảo Mới Cập Nhật"
             searchPlaceholder="Nhập số cần tìm, hoặc *9229 / *3993 để thử một đuôi cụ thể"
             emptyText="Kho tạm hết số khớp yêu cầu này. Quý khách thử một đuôi khác như *6006 hoặc gọi 0933.686.666 để đội ngũ tư vấn lọc theo ngân sách."

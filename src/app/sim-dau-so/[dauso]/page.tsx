@@ -227,6 +227,7 @@ export default async function SimDauSoPage({ params }: Props) {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title={`Kho Sim ${dauso} Cập Nhật`}
             searchPlaceholder={`Nhập số cần tìm trong kho ${dauso}...`}
             emptyText={`Kho hiện chưa có số đầu ${dauso} khớp yêu cầu. Quý khách thử từ khóa khác, hoặc liên hệ 0933.686.666 để được tư vấn.`}

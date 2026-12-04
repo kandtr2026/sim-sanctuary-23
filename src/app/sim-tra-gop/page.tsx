@@ -113,6 +113,7 @@ export default async function SimTraGopPage() {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Kho Sim Có Thể Trả Góp"
             searchPlaceholder="Nhập số hoặc *đuôi để tìm sim trả góp..."
             emptyText="Kho hiện chưa có số phù hợp. Quý khách vui lòng thử lại với dãy số khác."

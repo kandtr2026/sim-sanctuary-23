@@ -156,6 +156,7 @@ export default async function SimTamHoaPage() {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Sim Tam Hoa Mới Cập Nhật"
             searchPlaceholder="Nhập số cần tìm, hoặc *888 / *999 để xem đuôi tam hoa"
             emptyText="Kho tạm hết số khớp yêu cầu này. Quý khách thử tìm *888 hoặc *222, hoặc gọi 0933.686.666 để đội ngũ tư vấn lọc số theo đúng ngân sách."

@@ -393,6 +393,7 @@ export default function DiemGiaoDichQuan7Page() {
             </p>
           </div>
           <CategorySimGrid
+            headingLevel="h2"
             title="SIM Số Đẹp Nổi Bật Tại Điểm Giao Dịch"
             searchPlaceholder="Tìm số đẹp sẵn kho: *79, *68, *999..."
             emptyText="Kho tạm hết số khớp bộ lọc này. Quý khách vui lòng gọi hotline 0938.868.868 để nhân viên quầy kiểm tra kho nội bộ."

@@ -135,6 +135,7 @@ export default async function SimNguQuyPage() {
 
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Sim Ngũ Quý, Lục Quý Mới Cập Nhật"
             searchPlaceholder="Nhập số cần tìm, hoặc *88888 / *99999 để xem đuôi ngũ quý"
             emptyText="Kho đang trống ở nhóm này — ngũ quý về lẻ và đi rất nhanh. Quý khách để lại yêu cầu qua Zalo 0933686666, đội ngũ tư vấn sẽ báo khi có dãy phù hợp."

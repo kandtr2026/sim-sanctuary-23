@@ -137,6 +137,7 @@ export default async function SimLapKepPage() {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Sim Lặp Kép Mới Cập Nhật"
             searchPlaceholder="Nhập số cần tìm, hoặc *6688 / *2288 để thử một đuôi cụ thể"
             emptyText="Kho tạm hết số khớp yêu cầu này. Quý khách thử đuôi khác như *5500, hoặc gọi 0933.686.666 để đội ngũ tư vấn lọc theo ngân sách."

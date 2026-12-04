@@ -49,6 +49,12 @@ interface CategorySimGridProps {
    * `quyFilter` cho quý giữa: nó thành bộ lọc quyType "Tứ quý" = quý ĐUÔI.
    */
   highlightQuyRun?: MidQuyRun;
+  /**
+   * Thẻ tiêu đề của lưới. Mặc định "h1" cho trang chỉ có lưới (sim-loc-phat,
+   * sim-than-tai…). Trang đã có H1 ở hero PHẢI truyền "h2" — tránh 2 thẻ H1
+   * (audit 04/12/2026: 12 trang danh mục, gồm /sim-tam-hoa, Q7, /sim-dau-so).
+   */
+  headingLevel?: "h1" | "h2";
 }
 
 const PRICE_FILTERS = [
@@ -101,7 +107,9 @@ const CategorySimGrid = ({
   birthYearSearch,
   quickKeywords,
   searchHelpText,
+  headingLevel = "h1",
 }: CategorySimGridProps) => {
+  const Heading = headingLevel;
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
   const [selectedPrice, setSelectedPrice] = useState<string | null>(null);
@@ -232,13 +240,13 @@ const CategorySimGrid = ({
       <div className="mb-4 flex items-center justify-between gap-3 border-b border-border/40 pb-3">
         <div className="flex items-center gap-2.5 flex-wrap">
           <span className="h-5 w-1.5 rounded-full bg-primary" />
-          <h1 className="text-lg sm:text-xl font-black text-foreground">
+          <Heading className="text-lg sm:text-xl font-black text-foreground">
             {namSinhDangLoc !== null
               ? `Sim năm sinh ${namSinhDangLoc}`
               : hasActiveSearch
                 ? `Tìm kiếm: "${activeSearch}"`
                 : title}
-          </h1>
+          </Heading>
           <span className="inline-flex items-center gap-1 rounded-full bg-red-500/15 border border-red-500/30 px-2.5 py-0.5 text-xs font-bold text-red-500 dark:text-red-400">
             <Sparkles className="h-3 w-3" />
             <span>Số lượng: <strong>{total.toLocaleString("vi-VN")}</strong> SIM</span>

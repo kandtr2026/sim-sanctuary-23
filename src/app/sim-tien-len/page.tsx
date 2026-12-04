@@ -123,6 +123,7 @@ export default async function SimTienLenPage() {
         <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
           {/* Kho + ô tìm lên đầu để khách vừa vào tìm được ngay (góp ý #32) */}
           <CategorySimGrid
+            headingLevel="h2"
             title="Sim Tiến Lên Mới Cập Nhật"
             searchPlaceholder="Nhập số cần tìm, hoặc *6789 / *3456 để thử một đuôi"
             emptyText="Chưa có số tiến lên khớp với tìm kiếm. Quý khách nhắn Zalo 0933686666 kèm đuôi muốn tìm, đội ngũ tư vấn sẽ báo khi có số về."
