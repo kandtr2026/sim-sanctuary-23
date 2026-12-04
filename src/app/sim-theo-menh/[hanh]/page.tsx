@@ -229,6 +229,12 @@ export default async function SimTheoMenhHanhPage({ params }: Props) {
             >
               Sim phong thủy MobiFone
             </Link>
+            <Link
+              href="/sim-than-tai"
+              className="rounded-full border border-white/40 bg-white/10 px-3 py-1 text-sm font-medium text-white transition hover:bg-white/20"
+            >
+              Sim thần tài 39, 79
+            </Link>
           </div>
         </div>
       </section>

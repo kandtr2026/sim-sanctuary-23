@@ -160,6 +160,37 @@ export const groupTagByTail3 = (sims: NormalizedSIM[], tag: string): TailGroupSt
 export const getTagTail3Groups = async (tag: string): Promise<TailGroupStat[]> =>
   groupTagByTail3(await getServerSims(), tag);
 
+/**
+ * Tách kho thần tài theo nhóm đuôi khách hay tìm: 3979, 7939, 79, 39 (một số chỉ
+ * vào MỘT nhóm, ưu tiên cặp đôi trước). Chỉ trả nhóm có hàng.
+ */
+export const THAN_TAI_TAILS = ["3979", "7939", "79", "39"] as const;
+
+export const groupThanTaiTails = (sims: NormalizedSIM[], tag: string): TailGroupStat[] => {
+  const groups = new Map<string, NormalizedSIM[]>();
+  for (const s of sims) {
+    if (s.price <= 0 || !s.tags.includes(tag)) continue;
+    const tail = THAN_TAI_TAILS.find((t) => s.rawDigits.endsWith(t));
+    if (!tail) continue;
+    const list = groups.get(tail);
+    if (list) list.push(s);
+    else groups.set(tail, [s]);
+  }
+  return THAN_TAI_TAILS.filter((t) => groups.has(t)).map((tail) => {
+    const sorted = [...(groups.get(tail) as NormalizedSIM[])].sort((a, b) => a.price - b.price);
+    return {
+      tail,
+      count: sorted.length,
+      min: sorted[0].price,
+      median: percentile(sorted.map((s) => s.price), 0.5),
+      sample: sorted[0].rawDigits,
+    };
+  });
+};
+
+export const getThanTaiTailGroups = async (tag: string): Promise<TailGroupStat[]> =>
+  groupThanTaiTails(await getServerSims(), tag);
+
 /** Bốn số cuối đúng dạng lặp kép: AABB (2288) hoặc ABAB (2929), A ≠ B. */
 export const isLapKepTail4 = (tail: string): boolean => {
   if (!/^\d{4}$/.test(tail)) return false;

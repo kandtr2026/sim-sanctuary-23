@@ -308,6 +308,14 @@ export default async function SimHopTuoiYearPage({ params }: Props) {
                   Xem các năm sinh khác
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/sim-than-tai"
+                  className="inline-flex items-center rounded-lg border border-border px-5 py-2.5 font-semibold text-primary transition hover:bg-secondary/40"
+                >
+                  Sim thần tài đuôi 39, 79
+                </Link>
+              </li>
             </ul>
           </section>
 
