@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizePhone, parseSoldCsv } from '../../supabase/functions/_shared/simSold';
+import { mergeLedgers, normalizePhone, parseSoldCsv } from '../../supabase/functions/_shared/simSold';
 
 // Header + dòng đúng như tab SIM_SOLD xuất CSV qua gviz (16/10/2026).
 const HEADER = '"SoldID","SoThueBao","GiaThu","NgayBan","TrangThai","Kênh bán","GhiChu","Ngày nhập liệu","STB chuan","Status","",""';
@@ -23,6 +23,24 @@ describe('parseSoldCsv (tab SIM_SOLD)', () => {
     const { phones } = parseSoldCsv([HEADER, line('SIM1', ''), line('SIM2', 'abc'), line('SIM3', '12345')].join('\n'));
     expect(phones.size).toBe(0);
     expect(parseSoldCsv('').ids.size).toBe(0);
+  });
+});
+
+describe('mergeLedgers (gộp sổ VTSG)', () => {
+  const HEADER_VTSG = '"SoldID","SoThueBao","GiaThu","NgayBan","TrangThai","Kênh bán","GhiChu","Ngày nhập liệu","STB chuẩn","Đã kích hoạt","Ngày quét TT","AppSim"';
+  const lineV = (id: string, stb: string) => `"x","${id}","800,000","10/10/2026","Sold","Thợ sim","","10/10/2026 10:00:00","${stb}","","",""`;
+  it('đọc được cột "STB chuẩn" (có dấu) của file VTSG', () => {
+    const v = parseSoldCsv([HEADER_VTSG, lineV('SIMKM0035726', '909777808')].join('\n'));
+    expect(v.phones.has('0909777808')).toBe(true);
+  });
+  it('gộp SỐ của VTSG, KHÔNG gộp SimID của VTSG', () => {
+    const c = parseSoldCsv([HEADER, line('SIM036227', '799515759')].join('\n'));
+    const v = parseSoldCsv([HEADER_VTSG, lineV('SIM036228', '933588266')].join('\n'));
+    const m = mergeLedgers(c, v);
+    expect(m.phones.has('0799515759')).toBe(true);
+    expect(m.phones.has('0933588266')).toBe(true);
+    expect(m.ids.has('SIM036227')).toBe(true);
+    expect(m.ids.has('SIM036228')).toBe(false);
   });
 });
 

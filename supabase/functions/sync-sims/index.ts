@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { calculateBeautyScore, detectSimCategories, isVIPSim } from "../_shared/simCategories.ts";
-import { normalizePhone, parseSoldCsv, SIM_SOLD_CSV_URL } from "../_shared/simSold.ts";
+import { mergeLedgers, normalizePhone, parseSoldCsv, SIM_SOLD_CSV_URL, SIM_SOLD_VTSG_CSV_URL } from "../_shared/simSold.ts";
 
 // ---------------------------------------------------------------------------
 // sync-sims: đồng bộ kho SIM từ BẢNG SỐ (`sims_bang_so`) vào bảng `sims`.
@@ -337,9 +337,10 @@ serve(async (req) => {
     // 1) Đọc bảng số + SIM_SOLD + SimID hiện có + log sold_sims
     type BangSoRow = { raw_digits: string; display_number: string; gia_ban: number; tinh_trang: string | null };
     type SimRow = { id: string; raw_digits: string; status: string };
-    const [bangSo, soldCsv, existing, soldLog] = await Promise.all([
+    const [bangSo, soldCsv, soldVtsgCsv, existing, soldLog] = await Promise.all([
       fetchAllRows<BangSoRow>(supabaseUrl, serviceKey, BANG_SO_TABLE, 'raw_digits,display_number,gia_ban,tinh_trang', 'raw_digits'),
       fetchText(SIM_SOLD_CSV_URL),
+      fetchText(SIM_SOLD_VTSG_CSV_URL),
       fetchAllRows<SimRow>(supabaseUrl, serviceKey, 'sims', 'id,raw_digits,status', 'id'),
       fetchAllRows<{ id: string }>(supabaseUrl, serviceKey, 'sold_sims', 'id', 'id'),
     ]);
@@ -350,7 +351,9 @@ serve(async (req) => {
     // "Đã từng nằm trong SIM_SOLD" quy về SỐ ĐIỆN THOẠI: cột STB chuan, cộng
     // SimID (tab hiện tại + log sold_sims — dòng đã xoá khỏi tab vẫn còn trong
     // log) đổi ra số qua bảng `sims`.
-    const sold = parseSoldCsv(soldCsv);
+    // Sổ VTSG: chỉ gộp SỐ (xem mergeLedgers). Đọc lỗi thì fetchText ném → dừng
+    // cả lượt như sổ Chonso, để không upsert lại số VTSG đã bán thành 'available'.
+    const sold = mergeLedgers(parseSoldCsv(soldCsv), parseSoldCsv(soldVtsgCsv));
     const soldIds = new Set([...sold.ids, ...soldLog.map((r) => r.id.toUpperCase())]);
     const soldPhones = new Set(sold.phones);
     for (const row of existing) {

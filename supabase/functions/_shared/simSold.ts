@@ -15,6 +15,26 @@
 export const SIM_SOLD_CSV_URL =
   'https://docs.google.com/spreadsheets/d/1QRO-BroqUQWccWjOkRT7iICdTbQu3Y_NC1NWCeG0M0Y/gviz/tq?tqx=out:csv&sheet=SIM_SOLD';
 
+/**
+ * SIM_SOLD của file VTSG (Khosim_Shopee). Số do VTSG bán vẫn có thể nằm trong
+ * bảng số tháng của Chonso (04/12/2026 bắt được 10 số bán 20/09–10/10 vẫn hiện
+ * trên web) → phải gộp cả sổ này. Cột "STB chuẩn" (có dấu) đã được parse bắt.
+ */
+export const SIM_SOLD_VTSG_CSV_URL =
+  'https://docs.google.com/spreadsheets/d/1gwlG7hsd_na7XB3d4maI99nhMVRUEmAlpx9ueYOELL4/gviz/tq?tqx=out:csv&sheet=SIM_SOLD';
+
+/**
+ * Gộp sổ đã bán. Sổ VTSG chỉ lấy SỐ ĐIỆN THOẠI, không lấy SimID: SimID là mã
+ * riêng của từng file (VTSG dùng SIMKM…), trộn vào có thể đánh dấu nhầm số khác
+ * của Chonso trùng mã.
+ */
+export const mergeLedgers = (main: SoldLedger, ...phoneOnly: SoldLedger[]): SoldLedger => {
+  const ids = new Set<string>(main.ids);
+  const phones = new Set<string>(main.phones);
+  for (const l of phoneOnly) for (const p of l.phones) phones.add(p);
+  return { ids, phones };
+};
+
 /** Chỉ giữ chữ số; 9 chữ số (mất số 0 đầu như cột STB chuan) thì thêm 0. */
 export const normalizePhone = (raw: unknown): string => {
   const digits = String(raw ?? '').replace(/\D/g, '');

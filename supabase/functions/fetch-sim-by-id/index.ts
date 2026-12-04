@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { normalizePhone, parseSoldCsv, SIM_SOLD_CSV_URL, type SoldLedger } from "../_shared/simSold.ts";
+import { mergeLedgers, normalizePhone, parseSoldCsv, SIM_SOLD_CSV_URL, SIM_SOLD_VTSG_CSV_URL, type SoldLedger } from "../_shared/simSold.ts";
 
 // ---------------------------------------------------------------------------
 // fetch-sim-by-id: một SIM cho trang đặt hàng /mua-ngay/<simId>.
@@ -59,26 +59,36 @@ interface SimRow {
  * cố Google biến mọi lượt đặt hàng thành "SIM không tồn tại" còn tệ hơn; sync-sims
  * vẫn chặn số đã bán ở lượt kế tiếp. Caller KHÔNG cache câu trả lời chưa soát.
  */
-const loadSold = async (now: number): Promise<SoldLedger | null> => {
-  if (soldCache && now - soldCache.fetchedAt < BY_ID_CACHE_TTL_MS) return soldCache.ledger;
+const fetchLedger = async (url: string, label: string): Promise<SoldLedger | null> => {
   try {
-    const res = await fetch(SIM_SOLD_CSV_URL, { headers: { Accept: "text/csv,*/*" } });
+    const res = await fetch(url, { headers: { Accept: "text/csv,*/*" } });
     if (!res.ok) {
-      console.warn(`[fetch-sim-by-id] SIM_SOLD HTTP ${res.status} — selling unverified`);
+      console.warn(`[fetch-sim-by-id] ${label} HTTP ${res.status} — selling unverified`);
       return null;
     }
     const text = await res.text();
     if (text.slice(0, 2000).toLowerCase().includes("<html")) {
-      console.warn("[fetch-sim-by-id] SIM_SOLD trả HTML — selling unverified");
+      console.warn(`[fetch-sim-by-id] ${label} trả HTML — selling unverified`);
       return null;
     }
-    const ledger = parseSoldCsv(text);
-    soldCache = { ledger, fetchedAt: now };
-    return ledger;
+    return parseSoldCsv(text);
   } catch (err) {
-    console.warn("[fetch-sim-by-id] SIM_SOLD lookup failed — selling unverified:", err instanceof Error ? err.message : String(err));
+    console.warn(`[fetch-sim-by-id] ${label} lookup failed — selling unverified:`, err instanceof Error ? err.message : String(err));
     return null;
   }
+};
+
+const loadSold = async (now: number): Promise<SoldLedger | null> => {
+  if (soldCache && now - soldCache.fetchedAt < BY_ID_CACHE_TTL_MS) return soldCache.ledger;
+  const [chonso, vtsg] = await Promise.all([
+    fetchLedger(SIM_SOLD_CSV_URL, "SIM_SOLD"),
+    fetchLedger(SIM_SOLD_VTSG_CSV_URL, "SIM_SOLD VTSG"),
+  ]);
+  if (!chonso) return null;
+  // Sổ VTSG lỗi thì vẫn dùng sổ Chonso (fail-open như cũ) nhưng KHÔNG cache, để lượt sau đọc lại.
+  const ledger = vtsg ? mergeLedgers(chonso, vtsg) : chonso;
+  if (vtsg) soldCache = { ledger, fetchedAt: now };
+  return ledger;
 };
 
 const json = (body: unknown, status: number, extra: Record<string, string> = {}) =>
