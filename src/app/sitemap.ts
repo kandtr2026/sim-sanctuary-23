@@ -24,6 +24,13 @@ interface StaticRoute {
   priority: number;
   /** Build-time lastModified; otherwise a fixed date. */
   dynamic?: boolean;
+  /**
+   * Ngày sửa nội dung thật của trang tĩnh (ISO, +07:00). Bỏ trống = STATIC_LAST_MODIFIED.
+   * 05/12/2026: mọi landing tĩnh cùng khai 2026-08-23 dù /diem-giao-dich-mobifone-quan-7
+   * sửa 02/12 + 04/12 và vẫn "Discovered - currently not indexed" (URL Inspection 05/12).
+   * Khi sửa nội dung một trang dưới đây, cập nhật ngày tương ứng.
+   */
+  updated?: string;
 }
 
 const ROUTES: StaticRoute[] = ([
@@ -32,11 +39,11 @@ const ROUTES: StaticRoute[] = ([
   { path: "/mua-sim-tu-quy", changeFrequency: "weekly", priority: 0.9, dynamic: true },
   // Hub "sim theo đầu số" (Front dựng trang này).
   { path: "/sim-dau-so", changeFrequency: "weekly", priority: 0.7, dynamic: true },
-  { path: "/sim-phong-thuy", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/sim-phong-thuy", changeFrequency: "weekly", priority: 0.8, updated: "2026-12-02T00:00:00+07:00" },
   // Công cụ tra cứu ý nghĩa + giá một số bất kỳ (đợt-2).
-  { path: "/tra-cuu-sim", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/tra-cuu-sim", changeFrequency: "monthly", priority: 0.7, updated: "2026-09-15T00:00:00+07:00" },
   // Công cụ so sánh phong thủy 2 số + lọc số hợp mục tiêu (đợt phong thủy 14/09).
-  { path: "/so-sanh-sim", changeFrequency: "monthly", priority: 0.6 },
+  { path: "/so-sanh-sim", changeFrequency: "monthly", priority: 0.6, updated: "2026-09-14T00:00:00+07:00" },
   { path: "/sim-hop/tai-loc", changeFrequency: "weekly", priority: 0.7, dynamic: true },
   { path: "/sim-hop/cong-danh", changeFrequency: "weekly", priority: 0.7, dynamic: true },
   { path: "/sim-hop/tinh-duyen", changeFrequency: "weekly", priority: 0.7, dynamic: true },
@@ -51,12 +58,12 @@ const ROUTES: StaticRoute[] = ([
   // Hub "sim năm sinh". Trước đây chỉ 38 trang con /sim-nam-sinh/<năm> có trong
   // sitemap còn trang hub thì không, dù nó có trong Navigation — tức một trang
   // money page vô hình với sitemap.
-  { path: "/diem-giao-dich-mobifone-quan-7", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/esim-mobifone", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/doi-esim-mobifone", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/doi-esim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85 },
-  { path: "/lam-lai-sim-mobifone", changeFrequency: "weekly", priority: 0.8 },
-  { path: "/lam-lai-sim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85 },
+  { path: "/diem-giao-dich-mobifone-quan-7", changeFrequency: "weekly", priority: 0.9, updated: "2026-12-04T00:00:00+07:00" },
+  { path: "/esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-09T00:00:00+07:00" },
+  { path: "/doi-esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-09T00:00:00+07:00" },
+  { path: "/doi-esim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85, updated: "2026-10-10T00:00:00+07:00" },
+  { path: "/lam-lai-sim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-10T00:00:00+07:00" },
+  { path: "/lam-lai-sim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85, updated: "2026-10-10T00:00:00+07:00" },
   { path: "/sim-nam-sinh", changeFrequency: "weekly", priority: 0.8, dynamic: true },
   // Landing Google Ads "sim ngày tháng năm sinh" — tìm SIM đuôi DDMMYY.
   { path: "/sim-ngay-thang-nam-sinh", changeFrequency: "weekly", priority: 0.8, dynamic: true },
@@ -64,8 +71,8 @@ const ROUTES: StaticRoute[] = ([
   { path: "/sim-loc-phat", changeFrequency: "weekly", priority: 0.8, dynamic: true },
   { path: "/sim-ngu-quy", changeFrequency: "weekly", priority: 0.8, dynamic: true },
   // 25/11/2026: trang "Sim Phong Thủy MobiFone" nhắm "sim phong thủy" (22.200/tháng).
-  { path: "/sim-phong-thuy-hop-menh", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/sim-tra-gop", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/sim-phong-thuy-hop-menh", changeFrequency: "weekly", priority: 0.9, updated: "2026-12-04T00:00:00+07:00" },
+  { path: "/sim-tra-gop", changeFrequency: "monthly", priority: 0.7, updated: "2026-12-04T00:00:00+07:00" },
   // Hub của 3 cụm trang programmatic mới (29/08/2026).
   { path: "/sim-hop-tuoi", changeFrequency: "weekly", priority: 0.8, dynamic: true },
   // KHÔNG khai "/sim-hop-menh": trang đó chỉ `permanentRedirect` sang
@@ -89,9 +96,9 @@ const ROUTES: StaticRoute[] = ([
   // Bài /tin-tuc/* viết cứng trong repo được sinh từ sổ đăng ký
   // `src/content/tinTucArticles.ts` (xem `fileArticleEntries` bên dưới), không
   // liệt kê tay ở đây nữa — trước đây thêm bài mới rất dễ quên cập nhật sitemap.
-  { path: "/chinh-sach-bao-mat", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/dieu-khoan-su-dung", changeFrequency: "yearly", priority: 0.3 },
-  { path: "/chinh-sach-giao-hang", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/chinh-sach-bao-mat", changeFrequency: "yearly", priority: 0.3, updated: "2026-12-03T00:00:00+07:00" },
+  { path: "/dieu-khoan-su-dung", changeFrequency: "yearly", priority: 0.3, updated: "2026-12-03T00:00:00+07:00" },
+  { path: "/chinh-sach-giao-hang", changeFrequency: "yearly", priority: 0.3, updated: "2026-12-03T00:00:00+07:00" },
 ] satisfies StaticRoute[]).filter(conLink229K);
 
 // Static pages that genuinely change only on a code deploy get a fixed
@@ -106,7 +113,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticEntries = ROUTES.map((route) => ({
     url: `${BASE_URL}${route.path}`,
-    lastModified: "dynamic" in route && route.dynamic ? lastModified : STATIC_LAST_MODIFIED,
+    lastModified:
+      "dynamic" in route && route.dynamic
+        ? lastModified
+        : ("updated" in route && route.updated) || STATIC_LAST_MODIFIED,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
