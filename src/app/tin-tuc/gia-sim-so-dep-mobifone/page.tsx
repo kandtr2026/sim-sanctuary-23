@@ -168,7 +168,8 @@ export default async function GiaSimSoDepPage() {
           không do cảm tính: giá SIM số đẹp hình thành từ sáu yếu tố, và chúng nhân lên với nhau. Bài
           viết mổ xẻ từng yếu tố, kèm bảng khoảng giá{" "}
           <strong>lấy trực tiếp từ kho hàng thật</strong> — thấp nhất, trung vị và cao nhất theo từng
-          dòng số, để Quý khách có mặt bằng mà đối chiếu.
+          dòng số, để Quý khách có mặt bằng mà đối chiếu. Đã có sẵn số tiền định chi thì{" "}
+          <Link href="/sim-gia">xem sim theo tầm giá</Link> để thấy ngay số thật trong từng dải.
         </p>
       }
     >

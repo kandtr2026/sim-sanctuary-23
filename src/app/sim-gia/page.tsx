@@ -7,12 +7,15 @@ import { formatPrice } from "@/lib/simUtils";
 import type { NormalizedSIM } from "@/lib/simUtils";
 import { formatSimQuyAware } from "@/lib/simDisplay";
 import ZaloBandCopyButton from "@/components/ZaloBandCopyButton";
+import { buildSimItemListJsonLd } from "@/components/SimSnapshot";
 
 export const revalidate = 300;
 
-const TITLE = "Sim Số Đẹp Theo Giá | Chọn Đúng Ngân Sách";
+// Title dự kiến "Sim Mobifone Theo Giá 1.000.000đ / 50.000.000đ | Xem Số Thật, Giá
+// Niêm Yết" dài 74 ký tự (> 65) nên dùng bản ngắn theo task 08/12/2026.
+const TITLE = "Sim Mobifone Theo Giá | Xem Số Thật, Giá Niêm Yết";
 const DESCRIPTION =
-  "Chọn sim Mobifone theo đúng ngân sách: 1–3 triệu, 3–5 triệu, 5–10 triệu, 10–50 triệu. Mỗi dải một kho riêng, giá niêm yết công khai, đăng ký thông tin chính chủ.";
+  "Sim Mobifone theo số tiền định chi, từ 1.000.000đ / 3.000.000đ đến 10.000.000đ / 50.000.000đ. Xem số thật, giá niêm yết từng số, đăng ký chính chủ.";
 const CANONICAL = `${BASE_URL}/sim-gia`;
 
 export const metadata: Metadata = {
@@ -22,7 +25,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     title: TITLE,
-    description: "Sim Mobifone chia theo bốn dải giá, mỗi dải một kho riêng. Giá niêm yết công khai.",
+    description: "Sim Mobifone chia theo bốn dải giá, mỗi thẻ hiện số thật kèm giá niêm yết từng số.",
     url: CANONICAL,
     images: [{ url: "/share-banner.png?v=999", width: 1200, height: 630 }],
   },
@@ -84,6 +87,11 @@ export default async function SimGiaHubPage() {
   );
   const cards = bands.filter((b): b is NonNullable<typeof b> => b !== null);
   const bandNav = cards.map((c) => ({ slug: c.slug, label: c.band.label }));
+  // ItemList/Product/Offer cho ĐÚNG các số đang hiện trên thẻ — cùng builder với
+  // CategorySimPriceList ở /sim-gia/[dai]. Không có số nào hiện → không phát schema.
+  const shownSims = cards.flatMap((c) => c.sims);
+  const itemListJsonLd =
+    shownSims.length > 0 ? buildSimItemListJsonLd("Sim Mobifone theo dải giá", shownSims, CANONICAL) : null;
 
   return (
     <>
@@ -280,6 +288,12 @@ export default async function SimGiaHubPage() {
         </div>
       </main>
 
+      {itemListJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
