@@ -125,7 +125,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // `noindex` vì mỏng hàng. Bản đầu tôi tự gộp `comboLegacy ∪ comboInStock` → khai
   // luôn 6 combo mỏng (076/ong-dia, 078/ong-dia, 079/{than-tai,loc-phat,ong-dia},
   // 089/ong-dia) vào sitemap, tức mời Google vào đúng 6 trang mình vừa chặn index.
-  const dauSoAllEntries = (await getDauSoSitemapEntries()).map(({ path, priority }) => ({
+  //
+  // 08/12/2026: chỉ khai 8 trang đầu số 3 chữ số (/sim-dau-so/090 …). Bỏ 30 trang
+  // đầu số 4 chữ số + 67 combo (/sim-dau-so/<đầu>/<loại>): GSC 90 ngày 0 hiển thị
+  // cả 97 URL, URL Inspection mẫu (0938, 0909/tam-hoa, 093/than-tai, 090/loc-phat,
+  // 090/tam-hoa) đều "Crawled - currently not indexed" — Google cào rồi bỏ, chỉ
+  // tốn crawl budget của các landing chính (/diem-giao-dich-mobifone-quan-7 vẫn
+  // "Discovered - not indexed"). Trang vẫn sống + link nội bộ, chỉ không khai.
+  const dauSoAllEntries = (await getDauSoSitemapEntries())
+    .filter(({ path }) => /^\/sim-dau-so\/\d{3}$/.test(path))
+    .map(({ path, priority }) => ({
     url: `${BASE_URL}${path}`,
     lastModified,
     changeFrequency: "weekly" as const,
