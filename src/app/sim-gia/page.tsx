@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
-import { Phone, Wallet } from "lucide-react";
+import Link from "next/link";
+import { Phone } from "lucide-react";
 import { buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { formatTrieu, PRICE_BAND_SLUGS, resolvePriceBand, getBandInventory } from "@/lib/simDangSo";
 import { KHO_229K_BAT } from "@/lib/kho229k";
+import { formatPrice } from "@/lib/simUtils";
+import type { NormalizedSIM } from "@/lib/simUtils";
+import { formatSimQuyAware } from "@/lib/simDisplay";
 
 export const revalidate = 300;
 
@@ -39,6 +43,31 @@ const BAND_BLURB: Record<string, string> = {
     "Nhóm cao cấp: tứ quý, tam hoa kép, taxi và các đuôi tài lộc hiếm. Số ở đây giữ giá theo thời gian.",
 };
 
+/** Số dòng số thật trên mỗi thẻ dải. */
+const SAMPLE_PER_BAND = 3;
+
+/** Số đủ chuẩn để có trang riêng /sim/<số> (cùng regex với CategorySimPriceList). */
+const VALID_SIM_DIGITS = /^0\d{9,10}$/;
+
+/** Dải có thẻ nền tối viền vàng (dải cao cấp nhất). */
+const PREMIUM_SLUG = "10-50-trieu";
+
+/**
+ * 3 số cho thẻ: ưu tiên `finest` (điểm đẹp cao nhất); thiếu thì bù từ `cheapest`
+ * (hai danh sách vốn không trùng nhau, vẫn lọc id cho chắc). Chỉ lấy số có giá.
+ */
+const pickBandSims = (finest: NormalizedSIM[], cheapest: NormalizedSIM[]): NormalizedSIM[] => {
+  const picked: NormalizedSIM[] = [];
+  const seen = new Set<string>();
+  for (const sim of [...finest, ...cheapest]) {
+    if (picked.length >= SAMPLE_PER_BAND) break;
+    if (sim.price <= 0 || seen.has(sim.id)) continue;
+    seen.add(sim.id);
+    picked.push(sim);
+  }
+  return picked;
+};
+
 export default async function SimGiaHubPage() {
   // Đếm tồn kho thật cho từng dải ngay lúc render — thẻ trên hub hiện số thật
   // thay vì con số viết cứng rồi mốc dần.
@@ -46,8 +75,15 @@ export default async function SimGiaHubPage() {
     PRICE_BAND_SLUGS.map(async (slug) => {
       const band = resolvePriceBand(slug);
       if (!band) return null;
-      const inv = await getBandInventory(band, 1);
-      return { slug, band, count: inv.count, min: inv.min, median: inv.median };
+      const inv = await getBandInventory(band, SAMPLE_PER_BAND);
+      return {
+        slug,
+        band,
+        count: inv.count,
+        min: inv.min,
+        median: inv.median,
+        sims: pickBandSims(inv.finest, inv.cheapest),
+      };
     }),
   );
   const cards = bands.filter((b): b is NonNullable<typeof b> => b !== null);
@@ -106,33 +142,95 @@ export default async function SimGiaHubPage() {
               Bốn dải giá đang có hàng
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {cards.map((card) => (
-                <a
-                  key={card.slug}
-                  id={`dai-${card.slug}`}
-                  href={`/sim-gia/${card.slug}`}
-                  className="group scroll-mt-[var(--nav-height)] flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-primary/40"
-                >
-                  <div className="mb-2 flex items-center gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
-                      <Wallet className="h-5 w-5 text-primary" aria-hidden="true" />
-                    </div>
-                    <span className="text-lg font-bold text-foreground group-hover:text-primary">
-                      Sim giá {card.band.label.replace(/ - /g, "–")}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-muted-foreground">{BAND_BLURB[card.slug]}</p>
-                  {card.count > 0 && (
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      Đang có <strong className="text-foreground">{card.count.toLocaleString("vi-VN")}</strong> số, mức
-                      giữa {formatTrieu(card.median)}.
+              {cards.map((card) => {
+                const premium = card.slug === PREMIUM_SLUG;
+                const more = card.count - card.sims.length;
+                return (
+                  <article
+                    key={card.slug}
+                    id={`dai-${card.slug}`}
+                    className={`flex scroll-mt-[var(--nav-height)] flex-col rounded-xl p-5 shadow-card ${
+                      premium
+                        ? "border border-gold/60 bg-header-bg text-header-foreground"
+                        : "border border-border bg-card"
+                    }`}
+                  >
+                    <h3 className="mb-3 text-lg font-bold">
+                      <a
+                        href={`/sim-gia/${card.slug}`}
+                        className={`underline-offset-2 hover:underline ${premium ? "text-gold" : "text-foreground hover:text-primary"}`}
+                      >
+                        {card.band.label}
+                      </a>
+                    </h3>
+
+                    {card.sims.length > 0 && (
+                      <ul
+                        className={`mb-3 divide-y rounded-lg border ${
+                          premium ? "divide-white/10 border-white/15" : "divide-border border-border"
+                        }`}
+                      >
+                        {card.sims.map((sim) => {
+                          const rowClass = "flex items-center justify-between gap-3 px-3 py-2.5";
+                          const body = (
+                            <>
+                              <span className="whitespace-nowrap font-semibold tracking-wide">
+                                {formatSimQuyAware(sim.rawDigits || sim.formattedNumber)}
+                              </span>
+                              <span
+                                className={`whitespace-nowrap text-sm font-semibold ${premium ? "text-gold" : "text-primary"}`}
+                              >
+                                {formatPrice(sim.price)}
+                              </span>
+                            </>
+                          );
+                          return (
+                            <li key={sim.id}>
+                              {/* Cùng luật link với CategorySimPriceList: chỉ trỏ /sim/<số> khi số hợp lệ. */}
+                              {VALID_SIM_DIGITS.test(sim.rawDigits) ? (
+                                <Link
+                                  href={`/sim/${sim.rawDigits}`}
+                                  className={`${rowClass} transition-colors ${premium ? "hover:bg-white/5" : "hover:bg-secondary/40"}`}
+                                >
+                                  {body}
+                                </Link>
+                              ) : (
+                                <div className={rowClass}>{body}</div>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
+
+                    <p className={`text-sm leading-relaxed ${premium ? "text-header-foreground/75" : "text-muted-foreground"}`}>
+                      {BAND_BLURB[card.slug]}
                     </p>
-                  )}
-                  <span className="mt-3 text-sm font-semibold text-primary underline-offset-2 group-hover:underline">
-                    Xem kho {card.band.label.replace(/ - /g, "–")} →
-                  </span>
-                </a>
-              ))}
+                    {card.count > 0 && (
+                      <p className={`mt-2 text-sm ${premium ? "text-header-foreground/75" : "text-muted-foreground"}`}>
+                        Đang có <strong className={premium ? "text-header-foreground" : "text-foreground"}>{card.count.toLocaleString("vi-VN")}</strong> số, mức
+                        giữa {formatTrieu(card.median)}.
+                      </p>
+                    )}
+
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
+                      {more > 0 ? (
+                        <span className={premium ? "text-header-foreground/75" : "text-muted-foreground"}>
+                          +{more.toLocaleString("vi-VN")} số khác trong dải
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <a
+                        href={`/sim-gia/${card.slug}`}
+                        className={`font-semibold underline-offset-2 hover:underline ${premium ? "text-gold" : "text-primary"}`}
+                      >
+                        Xem cả dải →
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </section>
 
