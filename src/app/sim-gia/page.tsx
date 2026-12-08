@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { buildBreadcrumb, BASE_URL } from "@/lib/seo";
-import { formatTrieu, PRICE_BAND_SLUGS, resolvePriceBand, getBandInventory } from "@/lib/simDangSo";
+import { PRICE_BAND_SLUGS, resolvePriceBand, getBandInventory } from "@/lib/simDangSo";
 import { KHO_229K_BAT } from "@/lib/kho229k";
 import { formatPrice } from "@/lib/simUtils";
 import type { NormalizedSIM } from "@/lib/simUtils";
@@ -80,8 +80,6 @@ export default async function SimGiaHubPage() {
         slug,
         band,
         count: inv.count,
-        min: inv.min,
-        median: inv.median,
         sims: pickBandSims(inv.finest, inv.cheapest),
       };
     }),
@@ -206,12 +204,6 @@ export default async function SimGiaHubPage() {
                     <p className={`text-sm leading-relaxed ${premium ? "text-header-foreground/75" : "text-muted-foreground"}`}>
                       {BAND_BLURB[card.slug]}
                     </p>
-                    {card.count > 0 && (
-                      <p className={`mt-2 text-sm ${premium ? "text-header-foreground/75" : "text-muted-foreground"}`}>
-                        Đang có <strong className={premium ? "text-header-foreground" : "text-foreground"}>{card.count.toLocaleString("vi-VN")}</strong> số, mức
-                        giữa {formatTrieu(card.median)}.
-                      </p>
-                    )}
 
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm">
                       {more > 0 ? (
