@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Phone, Star, Sparkles, Wallet } from "lucide-react";
+import { Phone, Wallet } from "lucide-react";
 import { buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { formatTrieu, PRICE_BAND_SLUGS, resolvePriceBand, getBandInventory } from "@/lib/simDangSo";
 import { KHO_229K_BAT } from "@/lib/kho229k";
@@ -51,73 +51,55 @@ export default async function SimGiaHubPage() {
     }),
   );
   const cards = bands.filter((b): b is NonNullable<typeof b> => b !== null);
+  const bandNav = cards.map((c) => ({ slug: c.slug, label: c.band.label }));
 
   return (
     <>
       <main className="min-h-screen bg-background">
-        <section
-          style={{ minHeight: "clamp(280px, 34vw, 340px)" }}
-          className="relative flex items-center bg-gradient-to-b from-primary via-primary-dark to-primary text-primary-foreground"
-        >
+        {/* Hero thấp (A, 08/12/2026): mobile 390px phải thấy được thẻ dải giá ngay
+            màn đầu, nên bỏ icon trang trí + minHeight lớn, chỉ còn H1, một câu
+            phụ và thanh 4 nút dải giá (anchor tới thẻ bên dưới, không cần JS). */}
+        <section className="relative bg-gradient-to-b from-primary via-primary-dark to-primary text-primary-foreground">
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.07]"
             style={{
               backgroundImage: `radial-gradient(circle at 25% 50%, hsl(var(--gold)) 0%, transparent 50%), radial-gradient(circle at 75% 50%, hsl(var(--gold)) 0%, transparent 50%)`,
             }}
           />
-          <div className="container relative mx-auto px-4 py-6 text-center">
-            <div className="mb-2 flex justify-center">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 bg-gold/15">
-                <Sparkles className="h-5 w-5 text-gold" />
-              </div>
-            </div>
-            <h1 className="mx-auto mb-3 max-w-3xl text-2xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
-              Sim Mobifone theo <span className="text-gold">khoảng giá</span>
+          <div className="container relative mx-auto px-4 py-4 text-center md:py-8">
+            <h1 className="mx-auto mb-1.5 max-w-3xl text-xl font-extrabold leading-tight sm:text-3xl md:text-4xl">
+              Chọn sim theo số tiền <span className="text-gold">Quý khách định chi</span>
             </h1>
-            <p className="mx-auto mb-5 max-w-xl text-sm leading-relaxed text-primary-foreground/85 md:text-base">
-              Quý khách đặt ngân sách trước, kho lọc số sau. Bốn dải giá dưới đây, mỗi dải một danh sách riêng kèm giá
-              niêm yết từng số.
+            <p className="mx-auto mb-3 max-w-xl text-sm leading-snug text-primary-foreground/85 md:mb-5 md:text-base">
+              Giá niêm yết từng số, đăng ký chính chủ, giao trong 30 phút.
             </p>
-            <div className="mx-auto flex max-w-md flex-col justify-center gap-2.5 sm:flex-row">
-              <a
-                href="#danh-sach-dai-gia"
-                className="flex items-center justify-center gap-2 rounded-lg bg-gold px-7 py-2.5 font-bold text-header-bg shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-xl"
-              >
-                <Star className="h-4 w-4" /> Xem bốn dải giá
-              </a>
-              <a
-                href={ZALO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-primary-foreground/10 px-7 py-2.5 font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary-foreground/20"
-              >
-                <Phone className="h-4 w-4" /> Tư vấn theo ngân sách
-              </a>
-            </div>
+            <nav aria-label="Chọn dải giá" className="-mx-4 overflow-x-auto px-4 pb-1">
+              <ul className="mx-auto flex w-max gap-2 md:flex-wrap md:justify-center">
+                {bandNav.map((b) => (
+                  <li key={b.slug}>
+                    <a
+                      href={`#dai-${b.slug}`}
+                      className="block whitespace-nowrap rounded-full border border-gold/50 bg-header-bg/30 px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:border-gold hover:bg-gold hover:text-header-bg sm:text-sm"
+                    >
+                      {b.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <a
+              href={ZALO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mx-auto mt-3 inline-flex items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-primary-foreground/10 px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary-foreground/20"
+            >
+              <Phone className="h-4 w-4" /> Tư vấn theo ngân sách
+            </a>
           </div>
         </section>
 
-        <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-14 md:py-12">
-          {/* ── 1. Mở bài ──────────────────────────────────────────────────── */}
-          <section className="rounded-xl border border-border bg-card p-6 shadow-card md:p-8">
-            <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-primary md:text-2xl">
-              <span className="h-8 w-1 rounded-full bg-primary" />
-              Đặt ngân sách trước, chọn số sau
-            </h2>
-            <div className="space-y-4 leading-relaxed text-muted-foreground">
-              <p>
-                Phần lớn khách hỏi số theo hai cách. Cách thứ nhất: nói dạng số muốn — tam hoa, thần tài, tứ quý. Cách
-                thứ hai, và cũng là cách nhanh hơn: nói luôn khoảng tiền định chi. Kho lọc theo ngân sách rồi Quý khách
-                chọn dãy đẹp nhất trong tầm đó.
-              </p>
-              <p>
-                Bốn dải dưới đây bao phủ gần như toàn bộ hàng đang bán. Mỗi dải có một trang riêng, kèm bảng giá số thật
-                và danh sách những dạng số đang có nhiều nhất trong dải.
-              </p>
-            </div>
-          </section>
-
-          {/* ── 2. Bốn dải giá ─────────────────────────────────────────────── */}
+        <div className="container mx-auto space-y-10 px-4 py-5 md:space-y-14 md:py-12">
+          {/* ── 1. Bốn dải giá ─────────────────────────────────────────────── */}
           <section id="danh-sach-dai-gia" className="scroll-mt-[var(--nav-height)]">
             <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-primary md:text-2xl">
               <span className="h-8 w-1 rounded-full bg-primary" />
@@ -127,8 +109,9 @@ export default async function SimGiaHubPage() {
               {cards.map((card) => (
                 <a
                   key={card.slug}
+                  id={`dai-${card.slug}`}
                   href={`/sim-gia/${card.slug}`}
-                  className="group flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-primary/40"
+                  className="group scroll-mt-[var(--nav-height)] flex flex-col rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-primary/40"
                 >
                   <div className="mb-2 flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
@@ -153,7 +136,7 @@ export default async function SimGiaHubPage() {
             </div>
           </section>
 
-          {/* ── 3. Dưới 1 triệu thì xem đâu (ẩn khi kho 229K tắt) ─────────── */}
+          {/* ── 2. Dưới 1 triệu thì xem đâu (ẩn khi kho 229K tắt) ─────────── */}
           {KHO_229K_BAT && (
           <section className="rounded-xl border border-border bg-card p-6 shadow-card md:p-8">
             <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-primary md:text-2xl">
@@ -176,7 +159,7 @@ export default async function SimGiaHubPage() {
           </section>
           )}
 
-          {/* ── 4. Liên kết chéo sang cụm dạng số ──────────────────────────── */}
+          {/* ── 3. Liên kết chéo sang cụm dạng số ──────────────────────────── */}
           <section className="rounded-xl border border-border bg-card p-6 shadow-card md:p-8">
             <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-primary md:text-2xl">
               <span className="h-8 w-1 rounded-full bg-primary" />
@@ -194,6 +177,24 @@ export default async function SimGiaHubPage() {
               <li><a href="/sim-than-tai" className="font-medium text-primary underline-offset-2 hover:underline">Sim thần tài</a></li>
               <li><a href="/sim-dau-so" className="font-medium text-primary underline-offset-2 hover:underline">Sim theo đầu số</a></li>
             </ul>
+          </section>
+          {/* ── Mở bài (chuyển xuống cuối trang 08/12/2026, giữ nguyên chữ cho SEO) */}
+          <section className="rounded-xl border border-border bg-card p-6 shadow-card md:p-8">
+            <h2 className="mb-4 flex items-center gap-3 text-xl font-bold text-primary md:text-2xl">
+              <span className="h-8 w-1 rounded-full bg-primary" />
+              Đặt ngân sách trước, chọn số sau
+            </h2>
+            <div className="space-y-4 leading-relaxed text-muted-foreground">
+              <p>
+                Phần lớn khách hỏi số theo hai cách. Cách thứ nhất: nói dạng số muốn — tam hoa, thần tài, tứ quý. Cách
+                thứ hai, và cũng là cách nhanh hơn: nói luôn khoảng tiền định chi. Kho lọc theo ngân sách rồi Quý khách
+                chọn dãy đẹp nhất trong tầm đó.
+              </p>
+              <p>
+                Bốn dải dưới đây bao phủ gần như toàn bộ hàng đang bán. Mỗi dải có một trang riêng, kèm bảng giá số thật
+                và danh sách những dạng số đang có nhiều nhất trong dải.
+              </p>
+            </div>
           </section>
         </div>
       </main>
