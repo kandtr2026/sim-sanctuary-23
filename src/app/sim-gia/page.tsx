@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone } from "lucide-react";
 import { buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { PRICE_BAND_SLUGS, resolvePriceBand, getBandInventory } from "@/lib/simDangSo";
 import { KHO_229K_BAT } from "@/lib/kho229k";
 import { formatPrice } from "@/lib/simUtils";
 import type { NormalizedSIM } from "@/lib/simUtils";
 import { formatSimQuyAware } from "@/lib/simDisplay";
+import ZaloBandCopyButton from "@/components/ZaloBandCopyButton";
 
 export const revalidate = 300;
-
-const ZALO_URL = "https://zalo.me/0933686666";
 
 const TITLE = "Sim Số Đẹp Theo Giá | Chọn Đúng Ngân Sách";
 const DESCRIPTION =
@@ -121,14 +119,6 @@ export default async function SimGiaHubPage() {
                 ))}
               </ul>
             </nav>
-            <a
-              href={ZALO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mx-auto mt-3 inline-flex items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-primary-foreground/10 px-5 py-2 text-sm font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary-foreground/20"
-            >
-              <Phone className="h-4 w-4" /> Tư vấn theo ngân sách
-            </a>
           </div>
         </section>
 
@@ -220,6 +210,7 @@ export default async function SimGiaHubPage() {
                         Xem cả dải →
                       </a>
                     </div>
+                    <ZaloBandCopyButton bandLabel={card.band.label} dark={premium} />
                   </article>
                 );
               })}
