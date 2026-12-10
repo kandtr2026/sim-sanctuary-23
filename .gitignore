@@ -42,3 +42,5 @@ generated-media/
 # Log build tạm và state của Supabase CLI — không thuộc source
 build-verify.txt
 supabase/.temp/
+
+.worktrees/
