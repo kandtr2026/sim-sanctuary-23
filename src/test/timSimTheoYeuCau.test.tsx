@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+vi.mock("@/lib/gadsTracking", () => ({ GADS_CONV_SEND_TO: "AW-123/test-label" }));
+
 import TimSimTheoYeuCauForm from "@/app/tim-sim-theo-yeu-cau/TimSimTheoYeuCauForm";
 
 describe("TimSimTheoYeuCauForm", () => {
@@ -18,6 +20,7 @@ describe("TimSimTheoYeuCauForm", () => {
     expect(fetchSpy).toHaveBeenCalledWith("/api/track/lead", expect.objectContaining({ method: "POST", keepalive: true }));
     expect(open).toHaveBeenCalledWith("https://zalo.me/0933686666", "_blank", "noopener,noreferrer");
     expect(window.gtag).toHaveBeenCalledWith("event", "generate_lead", expect.objectContaining({ lead_type: "sim_request", utm_campaign: "sim_birthday_khach" }));
+    expect(window.gtag).toHaveBeenCalledWith("event", "conversion", { send_to: "AW-123/test-label", lead_type: "sim_request" });
   });
 
   it("không gửi khi chưa có yêu cầu tìm SIM", () => {

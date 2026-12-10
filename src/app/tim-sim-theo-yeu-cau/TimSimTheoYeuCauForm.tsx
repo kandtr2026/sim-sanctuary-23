@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { GADS_CONV_SEND_TO } from "@/lib/gadsTracking";
 
 const zaloHref = "https://zalo.me/0933686666";
 
@@ -26,6 +27,7 @@ export default function TimSimTheoYeuCauForm() {
       utm_source: params.get("utm_source"), utm_campaign: params.get("utm_campaign"),
     };
     window.gtag?.("event", "generate_lead", payload);
+    if (GADS_CONV_SEND_TO) window.gtag?.("event", "conversion", { send_to: GADS_CONV_SEND_TO, lead_type: "sim_request" });
     void fetch("/api/track/lead", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(() => {});
     window.open(zaloHref, "_blank", "noopener,noreferrer");
   }
