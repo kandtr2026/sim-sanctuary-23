@@ -3,8 +3,16 @@ import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { InternalLinkGrid, QuickAnswerBox, SeoCtaBox } from "@/components/seo/SeoBlocks";
 
 const PATH = "/lam-lai-sim-mobifone";
-const TITLE = "Làm Lại SIM MobiFone Ở Đâu? Thủ Tục Cấp Lại SIM Mất, Hỏng, Mất Sóng";
-const DESCRIPTION = "Hướng dẫn làm lại SIM MobiFone khi mất SIM, hỏng SIM, mất sóng, mất điện thoại: cần CCCD gì, có giữ số cũ không, làm tại Quận 7 thế nào.";
+const TITLE = "Làm lại SIM MobiFone ở đâu gần nhất?";
+const DESCRIPTION = "Làm lại SIM MobiFone tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM. Mở cửa 8:00–17:00 từ Thứ 2 đến Thứ 7, Chủ nhật nghỉ.";
+const STORE_ZALO = "https://zalo.me/0938868868";
+const STORE_TEL = "tel:+84938868868";
+const MOBIFONE_STORE_FINDER = "https://www.mobifone.vn/ho-tro-khach-hang/vi-tri-cua-hang";
+const WHERE_POINTS = [
+  "Địa chỉ: 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM.",
+  "Giờ mở cửa: 8:00–17:00 từ Thứ 2 đến Thứ 7; Chủ nhật nghỉ.",
+  "Mang theo: CCCD của chủ thuê bao.",
+];
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
@@ -15,14 +23,16 @@ export const metadata: Metadata = {
 };
 
 const faqs = [
+  { q: "Làm lại SIM MobiFone ở đâu gần nhất?", a: "Tại Quận 7, Quý khách có thể đến đại lý Viễn Thông Nam Khang, 43A Đường số 9, Phường Tân Hưng. Nếu ở nơi khác, Quý khách tra cửa hàng gần nhất tại mục “Tìm kiếm cửa hàng” trên mobifone.vn." },
+  { q: "Làm lại SIM MobiFone mất bao lâu?", a: "SIM thường được làm lại ngay tại quầy khi giấy tờ khớp; trường hợp cần xác minh thêm sẽ lâu hơn. Quý khách nên gọi trước để biết." },
+  { q: "SIM MobiFone bị khóa có mở lại được không?", a: "Quý khách mang CCCD chính chủ đến cửa hàng hoặc gọi 1556 để kiểm tra lý do khóa và mở lại nếu đủ điều kiện." },
   { q: "Làm lại SIM MobiFone có giữ được số cũ không?", a: "Có. Nếu thuê bao đủ điều kiện xác thực chính chủ và không vướng tranh chấp, Quý khách có thể cấp lại SIM để giữ số MobiFone cũ." },
   { q: "Làm lại SIM MobiFone cần giấy tờ gì?", a: "Thông thường cần CCCD/giấy tờ chính chủ, thông tin thuê bao và một số dữ liệu xác minh theo quy định nhà mạng. Anh/Chị nên nhắn Zalo trước để kiểm tra trường hợp cụ thể." },
   { q: "Mất điện thoại có nên khóa SIM trước không?", a: "Anh/Chị nên liên hệ hỗ trợ sớm để khóa chiều hoặc cấp lại SIM, giúp giảm rủi ro gián đoạn OTP ngân hàng và các tài khoản cá nhân." },
-  { q: "Có làm lại SIM MobiFone Quận 7 được không?", a: "Anh/Chị ở Quận 7, Him Lam, Tân Hưng, Phú Mỹ Hưng có thể nhắn Zalo Chọn Số MobiFone để được kiểm tra thủ tục và hướng dẫn điểm hỗ trợ gần nhất." },
 ];
 
 const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
-const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-09T13:40:00+07:00", dateModified: "2026-10-09T13:40:00+07:00", image: `${BASE_URL}/share-banner.png` });
+const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-09T13:40:00+07:00", dateModified: "2026-12-14T08:30:00+07:00", image: `${BASE_URL}/share-banner.png` });
 const breadcrumbJsonLd = buildBreadcrumb([{ name: "Trang chủ", path: "/" }, { name: "Làm lại SIM MobiFone", path: PATH }]);
 
 export default function LamLaiSimMobifonePage() {
@@ -39,6 +49,20 @@ export default function LamLaiSimMobifonePage() {
           <QuickAnswerBox primaryHref="/lam-lai-sim-mobifone-quan-7" primaryLabel="Làm lại SIM tại Quận 7" secondaryHref="/doi-esim-mobifone" secondaryLabel="Đổi sang eSIM MobiFone">
             <p><strong>Làm lại SIM MobiFone</strong> thường cần xác minh chính chủ bằng CCCD và thông tin thuê bao. Nếu mất điện thoại hoặc nghi lộ OTP, nên xử lý sớm để giảm rủi ro gián đoạn OTP ngân hàng, Zalo và các tài khoản cá nhân.</p>
           </QuickAnswerBox>
+
+          <section id="lam-lai-sim-o-dau" className="rounded-2xl border border-gold/40 bg-card p-5 text-body">
+            <h2 className="text-xl font-bold text-foreground">Làm lại SIM MobiFone ở đâu?</h2>
+            <p className="mt-2 leading-7">Quý khách có thể đến đại lý MobiFone Viễn Thông Nam Khang tại Quận 7 để cấp lại SIM. Nên gọi hoặc nhắn Zalo trước qua 0938.868.868 để kiểm tra giấy tờ.</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 leading-7">
+              {WHERE_POINTS.map((p) => <li key={p}>{p}</li>)}
+            </ul>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a href={STORE_TEL} className="inline-flex min-h-[44px] items-center rounded-lg bg-gold px-5 py-2 font-bold text-header-bg hover:bg-gold-light">Gọi 0938.868.868</a>
+              <a href={STORE_ZALO} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-lg border border-border px-5 py-2 font-semibold text-foreground hover:bg-muted">Nhắn Zalo cửa hàng</a>
+              <a href="/diem-giao-dich-mobifone-quan-7" className="inline-flex min-h-[44px] items-center rounded-lg border border-border px-5 py-2 font-semibold text-foreground hover:bg-muted">Xem bản đồ chỉ đường</a>
+            </div>
+            <p className="mt-4 text-sm leading-6">Nếu ở xa Quận 7, Quý khách có thể tìm cửa hàng MobiFone gần nhất tại mục <a href={MOBIFONE_STORE_FINDER} target="_blank" rel="noopener noreferrer" className="underline">“Tìm kiếm cửa hàng”</a> trên mobifone.vn hoặc gọi 1556, miễn phí cho thuê bao MobiFone.</p>
+          </section>
 
           <section className="grid gap-3 md:grid-cols-3">
             {[

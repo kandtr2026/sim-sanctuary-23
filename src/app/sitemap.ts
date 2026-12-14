@@ -62,7 +62,7 @@ const ROUTES: StaticRoute[] = ([
   { path: "/esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-09T00:00:00+07:00" },
   { path: "/doi-esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-09T00:00:00+07:00" },
   { path: "/doi-esim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85, updated: "2026-10-10T00:00:00+07:00" },
-  { path: "/lam-lai-sim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-10T00:00:00+07:00" },
+  { path: "/lam-lai-sim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-12-14T00:00:00+07:00" },
   { path: "/lam-lai-sim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85, updated: "2026-10-10T00:00:00+07:00" },
   { path: "/sim-nam-sinh", changeFrequency: "weekly", priority: 0.8, dynamic: true },
   // Landing Google Ads "sim ngày tháng năm sinh" — tìm SIM đuôi DDMMYY.
