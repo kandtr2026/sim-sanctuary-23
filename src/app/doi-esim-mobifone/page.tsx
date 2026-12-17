@@ -3,20 +3,27 @@ import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { InternalLinkGrid, QuickAnswerBox, SeoCtaBox } from "@/components/seo/SeoBlocks";
 
 const PATH = "/doi-esim-mobifone";
-const TITLE = "Đổi eSIM MobiFone Ở Đâu? Thủ Tục, Đổi Sang Máy Mới, Phí 2026";
-const DESCRIPTION = "Đổi eSIM MobiFone ở đâu, cần giấy tờ gì, đổi sang máy mới ra sao, có đổi eSIM sang SIM vật lý được không. Hướng dẫn trước khi ghé điểm hỗ trợ.";
+const TITLE = "Đổi eSIM MobiFone ở đâu gần đây?";
+const DESCRIPTION = "Đổi eSIM MobiFone tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM. Mở cửa 8:00–17:00 từ Thứ 2 đến Thứ 7, nghỉ Chủ nhật.";
+const STORE_TEL = "tel:+84938868868";
+const STORE_ZALO = "https://zalo.me/0938868868";
+const MOBIFONE_STORE_FINDER = "https://www.mobifone.vn/ho-tro-khach-hang/vi-tri-cua-hang";
+const STEPS = ["Giữ eSIM trên máy cũ khi chưa có QR mới.", "Mang CCCD của chủ thuê bao và điện thoại hỗ trợ eSIM đến cửa hàng để được cấp lại eSIM.", "Kết nối điện thoại mới với Wi-Fi và quét QR mới."];
+const STEP_NOTE = "Lưu ý: Mã QR eSIM thường chỉ dùng được một lần.";
 
 export const revalidate = 3600;
 export const metadata: Metadata = { title: { absolute: TITLE }, description: DESCRIPTION, alternates: { canonical: `${BASE_URL}${PATH}` }, openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: `${BASE_URL}${PATH}` } };
 
 const faqs = [
-  { q: "Đổi eSIM MobiFone ở đâu?", a: "Khách hàng có thể đổi eSIM MobiFone tại điểm giao dịch/điểm hỗ trợ MobiFone gần nhất. Khu vực Quận 7 có thể liên hệ Chọn Số MobiFone để kiểm tra giấy tờ và thời gian trước khi ghé." },
+  { q: "Làm eSIM MobiFone ở đâu gần đây?", a: "Quý khách có thể đến đại lý MobiFone Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM. Đại lý mở cửa từ 8:00 đến 17:00, Thứ 2 đến Thứ 7; Chủ nhật nghỉ. Quý khách có thể gọi hoặc nhắn Zalo 0938.868.868. Nếu ở xa Quận 7, Quý khách tra mục \"Tìm kiếm cửa hàng\" trên mobifone.vn hoặc gọi 1556." },
+  { q: "Chuyển eSIM MobiFone từ máy này sang máy khác thế nào?", a: "Quý khách cần cấp lại eSIM để có QR mới. Không xóa eSIM trên máy cũ khi chưa có QR mới. Sau đó, kết nối máy mới với Wi-Fi để quét QR." },
+  { q: "Đổi eSIM MobiFone cần mang gì?", a: "Quý khách mang CCCD của chủ thuê bao và điện thoại hỗ trợ eSIM. Quý khách cần Wi-Fi để quét QR." },
   { q: "Đổi eSIM MobiFone sang máy mới có dùng lại QR cũ được không?", a: "Nhiều trường hợp mã QR eSIM chỉ dùng một lần. Khi đổi sang máy mới, khách hàng thường cần cấp lại eSIM hoặc xác nhận lại thông tin chính chủ trước khi kích hoạt." },
   { q: "Đổi eSIM MobiFone online được không?", a: "Một số thao tác có thể kiểm tra trước qua online, nhưng việc cấp/đổi eSIM có thể yêu cầu xác thực chính chủ. Khách hàng nên nhắn Zalo để được kiểm tra tình trạng thuê bao trước." },
   { q: "Đổi eSIM sang SIM vật lý MobiFone được không?", a: "Có thể xử lý theo tình trạng thuê bao và quy định hiện hành. Cần chuẩn bị CCCD chính chủ và kiểm tra số trước khi làm thủ tục." },
 ];
 const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
-const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-06T11:10:00+07:00", dateModified: "2026-10-06T11:10:00+07:00", image: `${BASE_URL}/share-banner.png` });
+const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-06T11:10:00+07:00", dateModified: "2026-12-17T08:30:00+07:00", image: `${BASE_URL}/share-banner.png` });
 const breadcrumbJsonLd = buildBreadcrumb([{ name: "Trang chủ", path: "/" }, { name: "Đổi eSIM MobiFone", path: PATH }]);
 
 export default function DoiEsimMobifonePage() {
@@ -32,6 +39,23 @@ export default function DoiEsimMobifonePage() {
           <QuickAnswerBox primaryHref="/doi-esim-mobifone-quan-7" primaryLabel="Đổi eSIM tại Quận 7" secondaryHref="/esim-mobifone" secondaryLabel="Tìm hiểu eSIM MobiFone">
             <p><strong>Đổi eSIM MobiFone</strong> nên thực hiện tại điểm hỗ trợ có xác thực thông tin chính chủ. Trước khi đổi, khách hàng cần chuẩn bị CCCD, giữ máy cũ nếu còn dùng được và không xóa eSIM hiện tại nếu chưa có mã mới.</p>
           </QuickAnswerBox>
+          <section id="doi-esim-gan-day" className="rounded-2xl border border-gold/40 bg-card p-5 text-body">
+            <h2 className="text-xl font-bold text-foreground">Làm eSIM MobiFone gần đây ở Quận 7</h2>
+            <p className="mt-2 leading-7">Quý khách có thể đến đại lý MobiFone Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM. Đại lý mở cửa từ 8:00 đến 17:00, Thứ 2 đến Thứ 7; Chủ nhật nghỉ.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a href={STORE_TEL} className="inline-flex min-h-[44px] items-center rounded-lg bg-gold px-5 py-2 font-bold text-header-bg hover:bg-gold-light">Gọi 0938.868.868</a>
+              <a href={STORE_ZALO} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center rounded-lg border border-border px-5 py-2 font-semibold text-foreground hover:bg-muted">Nhắn Zalo cửa hàng</a>
+              <a href="/diem-giao-dich-mobifone-quan-7" className="inline-flex min-h-[44px] items-center rounded-lg border border-border px-5 py-2 font-semibold text-foreground hover:bg-muted">Xem bản đồ chỉ đường</a>
+            </div>
+            <p className="mt-4 text-sm leading-6">Nếu ở xa Quận 7, Quý khách tra mục <a href={MOBIFONE_STORE_FINDER} target="_blank" rel="noopener noreferrer" className="underline">“Tìm kiếm cửa hàng”</a> trên mobifone.vn hoặc gọi 1556.</p>
+          </section>
+          <section id="chuyen-esim-may-moi" className="space-y-3 text-body">
+            <h2 className="text-xl font-bold text-foreground">Cách chuyển eSIM MobiFone sang máy khác</h2>
+            <ol className="list-decimal space-y-2 pl-5 leading-7">
+              {STEPS.map((s) => <li key={s}>{s}</li>)}
+            </ol>
+            <p className="text-sm leading-6"><strong>{STEP_NOTE}</strong></p>
+          </section>
           <section className="space-y-3 text-body">
             <h2 className="text-xl font-bold text-foreground">1. Checklist trước khi đổi eSIM</h2>
             <ol className="list-decimal space-y-2 pl-5 leading-7">
