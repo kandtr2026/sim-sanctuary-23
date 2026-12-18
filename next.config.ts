@@ -106,6 +106,13 @@ const nextConfig: NextConfig = {
         destination: "/tin-tuc/089-la-mang-gi",
         permanent: true,
       },
+      /**
+       * A Khoa 18/12/2026: link Chonso dán trên Facebook (ngoài Page Nam Khang) bị dính
+       * ký tự ẩn U+2069 (POP DIRECTIONAL ISOLATE) ở cuối → khách vào /%E2%81%A9 → 404.
+       * 6 lượt từ 06/12. Đưa về trang chủ (giữ ?fbclid để còn nguồn Facebook).
+       */
+      { source: "/%E2%81%A9", destination: "/", permanent: true },
+      { source: "/\u2069", destination: "/", permanent: true },
     ];
   },
 };
