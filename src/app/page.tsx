@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SimBrowser from "@/components/SimBrowser";
 import FAQSection from "@/components/FAQSection";
+import ServiceCommitments from "@/components/ServiceCommitments";
 import { buildSimItemListJsonLd } from "@/components/SimSnapshot";
 import { faqData } from "@/data/faqData";
 import { getServerSims } from "@/lib/serverSimData";
@@ -189,6 +190,10 @@ export default async function HomePage() {
           initialTotal={initialTotal}
           initialFacets={initialFacets}
         />
+
+        {/* Cam kết dịch vụ (A Khoa duyệt 19/12/2026) — đặt SAU lưới SIM để không
+            đẩy thẻ SIM đầu tiên xuống, TRƯỚC khối "Khám phá kho SIM". */}
+        <ServiceCommitments />
 
         {/* Internal linking — real <a> links in the raw HTML so every money page
             is reachable ≤2 clicks from the homepage and crawlable without JS. */}
