@@ -20,8 +20,11 @@ const TrustBar = () => {
           <div className="hidden sm:block text-primary-foreground/40">|</div>
           <div className="flex items-center gap-1.5">
             <Truck className="h-3.5 w-3.5 shrink-0 md:h-4 md:w-4" />
-            {/* Nguồn A Khoa 19/12/2026: 30 phút + miễn phí giao chỉ áp dụng nội thành TP.HCM. */}
-            <span>Nội thành miễn phí giao</span>
+            {/* Câu này từng ghi "Giao ngay toàn quốc trong 30 phút" — mốc 30
+                phút chỉ đúng với nội thành HCM, các tỉnh là 1–3 ngày theo
+                /chinh-sach-giao-hang. Cùng loại sai lệch mà IntroSection đã
+                sửa trước đó, nên sửa về đúng mốc chính sách. */}
+            <span>30 phút giao toàn quốc</span>
           </div>
           <div className="hidden sm:block text-primary-foreground/40">|</div>
           <div className="flex items-center gap-1.5">

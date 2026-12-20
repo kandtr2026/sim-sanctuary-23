@@ -18,7 +18,7 @@ const TAG = "Gánh đảo";
 
 const TITLE = "Sim Gánh Đảo Là Gì? Kho Sim Gánh Đảo Mobifone";
 const DESCRIPTION =
-  "Sim gánh đảo có đuôi đọc xuôi ngược như nhau: bốn số cuối 3993, 4004 hoặc dài hơn như 860.068, 0624.4260. Kho Mobifone giá công khai, giao 30 phút nội thành TP.HCM.";
+  "Sim gánh đảo có đuôi đọc xuôi ngược như nhau: bốn số cuối 3993, 4004 hoặc dài hơn như 860.068, 0624.4260. Kho Mobifone giá công khai, 30 phút giao toàn quốc.";
 const CANONICAL = `${BASE_URL}/sim-ganh-dao`;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -59,7 +59,7 @@ const faqItems = [
   },
   {
     q: "Mua sim gánh đảo có đăng ký thông tin chính chủ được không?",
-    a: "Được. Sim tại CHONSOMOBIFONE.COM đều đăng ký thông tin chính chủ, Quý khách nhận SIM và kiểm tra trước khi thanh toán. Giao sim trong 30 phút nội thành TP.HCM.",
+    a: "Được. Sim tại CHONSOMOBIFONE.COM đều đăng ký thông tin chính chủ, Quý khách nhận SIM và kiểm tra trước khi thanh toán. 30 phút nhận SIM toàn quốc.",
   },
 ];
 

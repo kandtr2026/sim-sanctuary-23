@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     locale: "vi_VN",
     title: TITLE,
     description:
-      "Kho SIM Mobifone hơn 49.000 số: tứ quý, tam hoa, tài lộc, năm sinh. Giá niêm yết công khai, giao 30 phút nội thành TP.HCM.",
+      "Kho SIM Mobifone hơn 49.000 số: tứ quý, tam hoa, tài lộc, năm sinh. Giá niêm yết công khai, 30 phút giao toàn quốc.",
     url: CANONICAL,
     images: [{ url: "https://www.chonsomobifone.com/share-banner.png?v=999", width: 1200, height: 630 }],
   },
@@ -163,7 +163,7 @@ export default async function HomePage() {
             tells a first-time visitor what the page is. It replaces the deleted hero
             banner as the first painted element, so it is the new LCP candidate. */}
         <h1 className="mb-2 text-lg font-bold leading-tight text-foreground md:text-2xl">
-          SIM Mobifone số đẹp — <span className="text-gold">Giao 30 phút nội thành TP.HCM</span>
+          SIM Mobifone số đẹp — <span className="text-gold">30 phút giao toàn quốc</span>
         </h1>
         {/* 24/11/2026: GSC có "mobifone gần đây" (24 imp, pos 8, 0 click) đáp về trang
             chủ trong khi /diem-giao-dich-mobifone-quan-7 vẫn "URL is unknown to

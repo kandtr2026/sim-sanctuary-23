@@ -60,7 +60,7 @@ const faqItems = [
   },
   {
     q: "Đặt sim dễ nhớ có mất phí giữ số không?",
-    a: "Không. Quý khách chốt số, đội ngũ giữ số và hẹn giao. Giao sim trong 30 phút nội thành TP.HCM, kiểm tra SIM rồi mới thanh toán.",
+    a: "Không. Quý khách chốt số, đội ngũ giữ số và hẹn giao. 30 phút nhận SIM toàn quốc, kiểm tra SIM rồi mới thanh toán.",
   },
 ];
 

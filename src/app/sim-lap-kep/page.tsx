@@ -72,7 +72,7 @@ const faqItems = [
   },
   {
     q: "Đặt sim lặp kép rồi nhận hàng thế nào?",
-    a: "Quý khách chọn số, đội ngũ giữ số và xác nhận qua điện thoại hoặc Zalo. Giao sim trong 30 phút nội thành TP.HCM. Kiểm tra SIM trên tay rồi mới thanh toán, hỗ trợ đăng ký thông tin chính chủ.",
+    a: "Quý khách chọn số, đội ngũ giữ số và xác nhận qua điện thoại hoặc Zalo. 30 phút nhận SIM toàn quốc. Kiểm tra SIM trên tay rồi mới thanh toán, hỗ trợ đăng ký thông tin chính chủ.",
   },
 ];
 

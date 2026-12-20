@@ -79,7 +79,7 @@ const faqItems = [
   },
   {
     q: "Giao sim tam hoa mất bao lâu?",
-    a: "Giao 30 phút nội thành TP.HCM kể từ lúc Quý khách chốt số. Quý khách thanh toán COD lúc nhận hoặc chuyển khoản trước.",
+    a: "30 phút giao toàn quốc kể từ lúc Quý khách chốt số. Quý khách thanh toán COD lúc nhận hoặc chuyển khoản trước.",
   },
 ];
 

@@ -171,7 +171,7 @@ export default async function SimDauSoPage({ params }: Props) {
     },
     {
       q: `Giao sim đầu số ${dauso} mất bao lâu?`,
-      a: "Giao 30 phút nội thành TP.HCM. Quý khách thanh toán COD khi nhận hàng, hoặc chuyển khoản trước.",
+      a: "30 phút giao toàn quốc. Quý khách thanh toán COD khi nhận hàng, hoặc chuyển khoản trước.",
     },
   ];
 

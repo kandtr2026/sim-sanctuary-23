@@ -116,7 +116,7 @@ const DESC_MAX = 165;
 const CLOSERS: string[] = [
   "Quý khách xem giá công khai từng số.",
   "Nhận SIM kiểm tra rồi mới trả tiền.",
-  "Giao 30 phút nội thành TP.HCM.",
+  "30 phút giao toàn quốc.",
   "Anh Chị lọc theo đuôi hoặc ngân sách.",
   "Đăng ký thông tin chính chủ.",
   "Tư vấn qua 0933.686.666.",

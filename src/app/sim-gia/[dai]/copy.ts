@@ -155,7 +155,7 @@ export const BAND_COPY: Record<string, BandCopy> = {
       },
       {
         q: "Đặt số hôm nay thì bao lâu nhận được?",
-        a: "Giao 30 phút nội thành TP.HCM kể từ lúc chốt số. Quý khách thanh toán COD lúc nhận hoặc chuyển khoản trước.",
+        a: "30 phút giao toàn quốc kể từ lúc chốt số. Quý khách thanh toán COD lúc nhận hoặc chuyển khoản trước.",
       },
     ],
   },
