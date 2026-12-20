@@ -30,7 +30,8 @@ import {
 } from "lucide-react";
 import { formatPrice } from "@/lib/simUtils";
 import { formatSimQuyAware } from "@/lib/simDisplay";
-import { NL_META } from "@/lib/batCuc";
+import { NL_META, type NangLuong } from "@/lib/batCuc";
+import { docDanhSachNangLuong } from "@/lib/batCucSoi";
 import { chuSoHopMenh, type NguHanh } from "@/lib/phongThuy";
 import type { HopTuoiProfile, ScoredSim, SingleSimEvaluation, ToneHopTuoi } from "@/lib/simHopTuoi";
 
@@ -142,8 +143,31 @@ const docNgaySinhTuUrl = (sp: { get(k: string): string | null; has(k: string): b
   return { lich, thang, nam, ngay, gio, daNhap: sp.has("nam") };
 };
 
+/**
+ * Bộ lọc Bát Cực đọc từ URL — để link từ bài /tin-tuc/bat-cuc-linh-so-la-gi
+ * ("Xem SIM có đuôi Thiên Y…") mở thẳng ra kho đã lọc. API đã nhận sẵn
+ * nlChuDao / nlPhaiCo / nlLoaiTru; tool chỉ chuyển tiếp, không có UI chọn riêng.
+ */
+interface BatCucUrlFilter {
+  nlChuDao: NangLuong | null;
+  nlPhaiCo: NangLuong[];
+  nlLoaiTru: NangLuong[];
+}
+
+const docBatCucTuUrl = (sp: { get(k: string): string | null }): BatCucUrlFilter => ({
+  nlChuDao: docDanhSachNangLuong(sp.get("nlChuDao"))[0] ?? null,
+  nlPhaiCo: docDanhSachNangLuong(sp.get("nlPhaiCo")),
+  nlLoaiTru: docDanhSachNangLuong(sp.get("nlLoaiTru")),
+});
+
+const coBatCuc = (f: BatCucUrlFilter): boolean =>
+  Boolean(f.nlChuDao) || f.nlPhaiCo.length > 0 || f.nlLoaiTru.length > 0;
+
+const BAT_CUC_TRONG: BatCucUrlFilter = { nlChuDao: null, nlPhaiCo: [], nlLoaiTru: [] };
+
 type FetchOverrides = {
   page?: number;
+  batCuc?: BatCucUrlFilter;
   mucTieu?: string;
   price?: string | null;
   prefix?: string | null;
@@ -175,6 +199,7 @@ export default function SimHopTuoiTool() {
   const [gioiTinh, setGioiTinh] = useState<"nam" | "nu">(() => (searchParams.get("gt") === "nu" ? "nu" : "nam"));
   // Chưa nhập ngày sinh (đang xem hồ sơ mẫu 15/08/1990) → ghi rõ là "ví dụ".
   const [daNhap, setDaNhap] = useState(init.daNhap);
+  const [batCuc, setBatCuc] = useState<BatCucUrlFilter>(() => docBatCucTuUrl(searchParams));
 
   // Secondary filter state
   const [mucTieu, setMucTieu] = useState("all");
@@ -210,6 +235,7 @@ export default function SimHopTuoiTool() {
     const curPrefix = "prefix" in o ? (o.prefix ?? null) : selectedPrefix;
     const curSort = o.sortBy ?? sortBy;
     const curSo = (o.soCanXem ?? soCanXem).trim();
+    const curBatCuc = o.batCuc ?? batCuc;
     const offset = (curPage - 1) * limit;
 
     const ngayN = Number(ngay);
@@ -260,6 +286,9 @@ export default function SimHopTuoiTool() {
       if (curPrefix !== null) {
         params.set("prefix", curPrefix);
       }
+      if (curBatCuc.nlChuDao) params.set("nlChuDao", curBatCuc.nlChuDao);
+      if (curBatCuc.nlPhaiCo.length) params.set("nlPhaiCo", curBatCuc.nlPhaiCo.join(","));
+      if (curBatCuc.nlLoaiTru.length) params.set("nlLoaiTru", curBatCuc.nlLoaiTru.join(","));
 
       const res = await fetch(`/api/sim-hop-tuoi?${params.toString()}`);
       if (!res.ok) {
@@ -698,6 +727,38 @@ export default function SimHopTuoiTool() {
       {/* ── 4. BỘ LỌC ĐA CHIỀU MONG CẦU (CUỘN NGANG MOBILE) ─────────────────── */}
       {data && (
         <section className="rounded-xl border border-border bg-card p-3 sm:p-4 space-y-3">
+          {coBatCuc(batCuc) && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="font-semibold text-muted-foreground">Đang lọc Bát Cực:</span>
+              {batCuc.nlChuDao && (
+                <span className="rounded-md border border-gold/40 bg-gold/10 px-2 py-0.5 font-semibold text-gold">
+                  Chủ đạo {NL_META[batCuc.nlChuDao].label}
+                </span>
+              )}
+              {batCuc.nlPhaiCo.map((nl) => (
+                <span key={nl} className="rounded-md border border-gold/40 bg-gold/10 px-2 py-0.5 font-semibold text-gold">
+                  Có {NL_META[nl].label}
+                </span>
+              ))}
+              {batCuc.nlLoaiTru.map((nl) => (
+                <span key={nl} className="rounded-md border border-border bg-background px-2 py-0.5 font-semibold text-foreground/80">
+                  Tránh {NL_META[nl].label}
+                </span>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setBatCuc(BAT_CUC_TRONG);
+                  setPage(1);
+                  fetchSims({ page: 1, batCuc: BAT_CUC_TRONG }, false);
+                }}
+                className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-muted-foreground hover:text-foreground"
+              >
+                <X className="h-3 w-3" /> Bỏ lọc
+              </button>
+            </div>
+          )}
+
           {/* Mục tiêu phong thủy: Cuộn ngang mượt mà trên mobile */}
           <div>
             <span className="block text-[11px] font-semibold text-muted-foreground mb-1.5 flex items-center gap-1">
@@ -852,10 +913,18 @@ export default function SimHopTuoiTool() {
                   setSelectedPrice(null);
                   setSelectedPrefix(null);
                   setMucTieu("all");
+                  setBatCuc(BAT_CUC_TRONG);
                   setPage(1);
                   if (clearSo) setSoCanXem("");
                   fetchSims(
-                    { page: 1, mucTieu: "all", price: null, prefix: null, ...(clearSo ? { soCanXem: "" } : {}) },
+                    {
+                      page: 1,
+                      mucTieu: "all",
+                      price: null,
+                      prefix: null,
+                      batCuc: BAT_CUC_TRONG,
+                      ...(clearSo ? { soCanXem: "" } : {}),
+                    },
                     false,
                   );
                 }}

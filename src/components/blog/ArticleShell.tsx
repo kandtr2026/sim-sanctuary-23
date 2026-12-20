@@ -27,6 +27,17 @@ interface ArticleShellProps {
   faq?: FaqItem[];
   /** Slug các bài muốn ưu tiên ở khối "Bài liên quan". */
   related?: string[];
+  /** Dòng tiêu đề phụ ngay dưới H1 (tuỳ chọn). */
+  subtitle?: ReactNode;
+  /**
+   * Khối đặt NGAY dưới H1 (vd công cụ soi số). Mặc định không có — các bài cũ
+   * không đổi.
+   */
+  hero?: ReactNode;
+  /** Ẩn ảnh bìa trong thân trang (ảnh vẫn dùng cho OG/JSON-LD/danh sách). */
+  hideCover?: boolean;
+  /** Đổi câu chữ CTA cuối bài; mặc định giữ CTA chung. */
+  cta?: { title?: string; subtitle?: string; zaloLabel?: string };
 }
 
 const DATE_FORMAT = new Intl.DateTimeFormat("vi-VN", {
@@ -48,6 +59,10 @@ export default function ArticleShell({
   children,
   faq,
   related,
+  subtitle,
+  hero,
+  hideCover = false,
+  cta,
 }: ArticleShellProps) {
   const path = `/tin-tuc/${article.slug}`;
   const relatedArticles = getRelatedArticles(article.slug, related);
@@ -93,6 +108,11 @@ export default function ArticleShell({
           <h1 className="text-2xl font-bold text-primary md:text-3xl">
             {article.h1 ?? article.title}
           </h1>
+          {subtitle ? (
+            <p className="mt-2 text-sm text-muted-foreground md:text-base">{subtitle}</p>
+          ) : null}
+
+          {hero ? <div className="mt-5">{hero}</div> : null}
 
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground md:text-sm">
             <span className="rounded-full border border-gold/40 bg-gold/10 px-2.5 py-0.5 font-medium text-gold">
@@ -110,7 +130,7 @@ export default function ArticleShell({
             ) : null}
           </div>
 
-          {article.cover ? (
+          {article.cover && !hideCover ? (
             <figure className="mt-6">
               {/* Ảnh đã nén sẵn WebP trong /public nên dùng <img> thường: không
                   đi qua bộ tối ưu ảnh của Vercel (không tốn quota), vẫn có
@@ -163,8 +183,12 @@ export default function ArticleShell({
 
           <div className="mt-10">
             <LeadMagnetCta
-              title="Khoanh vùng số phù hợp trong ít phút"
-              subtitle="Đội ngũ tư vấn lọc theo tuổi, mệnh và ngân sách của Quý khách, rồi gửi danh sách số đang còn hàng qua Zalo."
+              title={cta?.title ?? "Khoanh vùng số phù hợp trong ít phút"}
+              subtitle={
+                cta?.subtitle ??
+                "Đội ngũ tư vấn lọc theo tuổi, mệnh và ngân sách của Quý khách, rồi gửi danh sách số đang còn hàng qua Zalo."
+              }
+              zaloLabel={cta?.zaloLabel}
             />
           </div>
 

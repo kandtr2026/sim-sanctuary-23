@@ -215,8 +215,11 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
   },
   {
     slug: "bat-cuc-linh-so-la-gi",
+    // Title GIỮ NGUYÊN (đang xếp hạng "bát cực linh số" / "64 cặp số"). H1 đổi
+    // sang dạng công cụ (A Khoa 20/12/2026) — vẫn mở đầu bằng cụm khoá chính
+    // "Bát Cực Linh Số", ý "8 năng lượng, 64 cặp số" chuyển xuống tiêu đề phụ.
     title: "Bát Cực Linh Số: 8 Năng Lượng & 64 Cặp Số Trong Dãy SIM",
-    h1: "Bát Cực Linh Số: 8 năng lượng và 64 cặp số trong một dãy SIM",
+    h1: "Soi Bát Cực Linh Số cho dãy SIM của bạn — kết quả trong 5 giây",
     description:
       "Bát Cực Linh Số chia 64 cặp số thành 8 năng lượng: 4 cát (Sinh Khí, Thiên Y, Diên Niên, Phục Vị) và 4 hung. Bảng tra đầy đủ và cách tự soi dãy SIM.",
     excerpt:
@@ -229,7 +232,7 @@ export const TIN_TUC_ARTICLES: TinTucArticle[] = [
       height: 675,
     },
     datePublished: PUB_2608,
-    dateModified: PUB_2608,
+    dateModified: "2026-12-20T09:00:00+07:00",
     readingMinutes: 11,
   },
   {

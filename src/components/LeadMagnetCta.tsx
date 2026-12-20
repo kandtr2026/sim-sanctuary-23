@@ -11,11 +11,14 @@ const CALL_URL = "tel:+84933686666";
 interface LeadMagnetCtaProps {
   title?: string;
   subtitle?: string;
+  /** Chữ trên nút Zalo; mặc định "Chat Zalo chọn số". */
+  zaloLabel?: string;
 }
 
 export default function LeadMagnetCta({
   title = "Chưa tìm được số ưng ý?",
   subtitle = "Quý khách nhắn Zalo, đội ngũ tư vấn lọc số theo tuổi, mệnh và ngân sách trong 5 phút.",
+  zaloLabel = "Chat Zalo chọn số",
 }: LeadMagnetCtaProps) {
   return (
     <section className="rounded-xl border border-border bg-gradient-to-b from-primary via-primary-dark to-primary p-6 text-primary-foreground shadow-card md:p-8">
@@ -33,7 +36,7 @@ export default function LeadMagnetCta({
             rel="noopener noreferrer"
             className="flex items-center justify-center gap-2 rounded-lg bg-gold px-7 py-2.5 font-bold text-header-bg shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:bg-gold-light hover:shadow-xl"
           >
-            <MessageCircle className="h-4 w-4" /> Chat Zalo chọn số
+            <MessageCircle className="h-4 w-4" /> {zaloLabel}
           </a>
           <a
             href={CALL_URL}

@@ -2,9 +2,12 @@ import Link from "next/link";
 import ArticleShell, { type FaqItem } from "@/components/blog/ArticleShell";
 import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import ArticleSimTable from "@/components/blog/ArticleSimTable";
+import BatCucSoiSo from "@/components/blog/BatCucSoiSo";
+import { THE_LOAI_CLASS } from "@/components/blog/batCucStyles";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
-import { NANG_LUONG_LIST, NL_META } from "@/lib/batCuc";
+import { NANG_LUONG_LIST, NL_META, type NangLuongMeta } from "@/lib/batCuc";
+import { linkSimCoNangLuong } from "@/lib/batCucSoi";
 
 const article = getArticle("bat-cuc-linh-so-la-gi");
 export const metadata = articleMetadata(article);
@@ -39,14 +42,44 @@ const faq: FaqItem[] = [
   },
 ];
 
-/** Bảng 64 cặp lấy trực tiếp từ engine `src/lib/batCuc.ts` — bài viết và công cụ
+/** Lưới 64 cặp lấy trực tiếp từ engine `src/lib/batCuc.ts` — bài viết và công cụ
  *  trên site không bao giờ lệch nhau, và sửa engine là bài tự cập nhật. */
-const pairRows = NANG_LUONG_LIST.map((nl) => [
-  nl.label,
-  nl.loai === "cát" ? "Cát" : "Hung",
-  nl.pairs.join(" · "),
-  nl.yNghia.join(", "),
-]);
+const NL_CAT_LIST = NANG_LUONG_LIST.filter((nl) => nl.loai === "cát");
+const NL_HUNG_LIST = NANG_LUONG_LIST.filter((nl) => nl.loai === "hung");
+
+/** Một thẻ năng lượng: tên, 8 cặp số (font tabular), 3 từ khoá từ `yNghia`. */
+function TheNangLuong({ nl }: { nl: NangLuongMeta }) {
+  const cat = nl.loai === "cát";
+  return (
+    <li className={`min-w-0 rounded-lg border p-3 ${THE_LOAI_CLASS[nl.loai]}`}>
+      <p className={`text-sm font-bold md:text-base ${cat ? "text-gold" : "text-stone-300"}`}>{nl.label}</p>
+      <ul
+        aria-label={`8 cặp số ${nl.label}`}
+        className="mt-2 grid grid-cols-4 gap-1 text-center text-sm font-semibold tabular-nums text-foreground"
+      >
+        {nl.pairs.map((cap) => (
+          <li key={cap} className="rounded bg-background/50 py-0.5">
+            {cap}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs leading-snug text-muted-foreground">{nl.yNghia.join(" · ")}</p>
+    </li>
+  );
+}
+
+function LuoiNangLuong({ tieuDe, list }: { tieuDe: string; list: NangLuongMeta[] }) {
+  return (
+    <div className="mt-4 first:mt-0">
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">{tieuDe}</h3>
+      <ul className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+        {list.map((nl) => (
+          <TheNangLuong key={nl.id} nl={nl} />
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 const meaningRows = NANG_LUONG_LIST.map((nl) => [
   nl.label,
@@ -71,19 +104,34 @@ export default function BatCucLinhSoPage() {
         "sim-hop-menh-ngu-hanh",
         "80-que-kinh-dich-trong-sim",
       ]}
+      subtitle="8 năng lượng, 64 cặp số — nhập dãy số, xem ngay cặp nào cát, cặp nào hung."
+      hero={<BatCucSoiSo />}
+      // Ảnh bìa (biểu đồ dữ liệu) không nói gì về Bát Cực và đẩy ô soi xuống
+      // dưới màn đầu trên điện thoại → ẩn ở bài này; vẫn dùng cho OG/JSON-LD.
+      hideCover
+      cta={{
+        title: "Gửi số căn cước, nhận 5 SIM hoá giải đúng cặp hung của bạn",
+        subtitle:
+          "Quý khách nhắn số căn cước qua Zalo. Chuyên viên soi các cặp hung, rồi gửi lại 5 SIM đang còn hàng mang đúng năng lượng hoá giải.",
+        zaloLabel: "Gửi số căn cước qua Zalo",
+      }}
       lead={
         <p>
           Hai người cùng xem một dãy SIM có thể đưa ra hai nhận xét khác nhau, đơn giản vì họ
           dùng hai hệ quy chiếu khác nhau. Người xem theo ngũ hành đọc từng con số; người xem
           theo <strong>Bát Cực Linh Số</strong> đọc quan hệ giữa hai số đứng cạnh nhau. Bài này
           trình bày trọn bộ 8 năng lượng, bảng tra 64 cặp số, và cách tự soi một dãy SIM bằng
-          giấy bút trong khoảng hai phút — để Quý khách chủ động thẩm định trước khi nghe bất kỳ
-          lời tư vấn nào.
+          giấy bút — để Quý khách chủ động thẩm định trước khi nghe bất kỳ lời tư vấn nào.
         </p>
       }
     >
       <KeyPoints
         items={[
+          <>
+            <strong>Có công cụ soi Bát Cực miễn phí không?</strong> Có. Chonsomobifone.com có ô soi
+            Bát Cực Linh Số miễn phí ngay đầu trang này: nhập số SIM hoặc số căn cước, xem từng
+            cặp cát/hung, năng lượng chủ đạo và cách hoá giải.
+          </>,
           <>
             Bát Cực Linh Số chia <strong>64 cặp số</strong> thành 8 năng lượng: 4 cát (Sinh Khí,
             Thiên Y, Diên Niên, Phục Vị) và 4 hung (Họa Hại, Lục Sát, Ngũ Quỷ, Tuyệt Mệnh).
@@ -157,11 +205,13 @@ export default function BatCucLinhSoPage() {
         đều được coi là cặp tốt trong dân gian.
       </p>
 
-      <DataTable
-        head={["Năng lượng", "Cát/Hung", "8 cặp số", "Từ khoá"]}
-        rows={pairRows}
-        caption="Bảng 64 cặp số — dùng chung với công cụ chấm điểm trên chonsomobifone.com"
-      />
+      <figure className="not-prose my-6">
+        <LuoiNangLuong tieuDe="4 năng lượng cát" list={NL_CAT_LIST} />
+        <LuoiNangLuong tieuDe="4 năng lượng hung" list={NL_HUNG_LIST} />
+        <figcaption className="mt-3 text-center text-xs text-muted-foreground">
+          Bảng 64 cặp số — dùng chung với công cụ chấm điểm trên chonsomobifone.com
+        </figcaption>
+      </figure>
 
       <Note tone="tip" title="Vì sao không có số 5 và số 0">
         Bảng trên chỉ dùng tám con số 1, 2, 3, 4, 6, 7, 8, 9 — ứng với tám quái. Số 5 nằm ở
@@ -179,26 +229,29 @@ export default function BatCucLinhSoPage() {
           0933686666.
         </li>
         <li>
-          <strong>Tách cặp chồng lấn</strong> — mỗi số ghép với số kế tiếp: 09, 93, 33, 33, 35,
-          56, 66, 66, 66. Một SIM 10 số luôn cho 9 cặp.
+          <strong>Tách cặp chồng lấn</strong> — mỗi số ghép với số kế tiếp: 09, 93, 33, 36, 68,
+          86, 66, 66, 66. Một SIM 10 số luôn cho 9 cặp.
         </li>
         <li>
-          <strong>Tra từng cặp</strong> vào bảng 64 cặp phía trên và gạch bỏ những cặp chứa 5
-          hoặc 0. Ở ví dụ này, 09, 35, 56 bị bỏ; còn lại 93 (Sinh Khí), 33 và 33 (Phục Vị), 66,
-          66, 66 (Phục Vị).
+          <strong>Tra từng cặp</strong> vào lưới 64 cặp phía trên và gạch bỏ những cặp chứa 5
+          hoặc 0. Ở ví dụ này, chỉ 09 bị bỏ; còn lại 93 (Sinh Khí), 33 (Phục Vị), 36 (Ngũ Quỷ),
+          68 và 86 (Thiên Y), 66, 66, 66 (Phục Vị).
         </li>
         <li>
-          <strong>Đếm và xác định năng lượng chủ đạo</strong>: Phục Vị 5 cặp, Sinh Khí 1 cặp.
-          Dãy này chủ đạo Phục Vị — theo quan niệm dân gian là năng lượng ổn định, tích luỹ, tụ
-          tài bền, phù hợp người muốn giữ khách lâu dài hơn là bung sức bứt phá.
+          <strong>Đếm và xác định năng lượng chủ đạo</strong>: Phục Vị 4 cặp, Thiên Y 2 cặp,
+          Sinh Khí 1 cặp, Ngũ Quỷ 1 cặp. Dãy này chủ đạo Phục Vị — theo quan niệm dân gian là
+          năng lượng ổn định, tích luỹ, tụ tài bền, phù hợp người muốn giữ khách lâu dài hơn là
+          bung sức bứt phá. Cặp hung 36 nằm giữa dãy, còn 4 số cuối 6666 toàn cát.
         </li>
       </ol>
 
       <p>
-        Với dãy dài như căn cước 12 số, cách làm không đổi, chỉ nhiều cặp hơn. Nếu không muốn
-        tính tay cho từng số trong kho hàng nghìn số, công cụ{" "}
-        <Link href="/sim-phong-thuy">tìm SIM hợp tuổi</Link> đã chấm sẵn phần này và cho phép lọc
-        theo đúng năng lượng cần có hoặc cần tránh.
+        Với dãy dài như căn cước 12 số, cách làm không đổi, chỉ nhiều cặp hơn. Không muốn tính
+        tay, Quý khách dùng ô soi ở đầu bài. Ô soi chỉ ra năng lượng cần bù và mở thẳng kho số
+        đã lọc sẵn năng lượng đó, ví dụ{" "}
+        <Link href={linkSimCoNangLuong("ThiênY")}>SIM có cặp Thiên Y</Link>. Công cụ{" "}
+        <Link href="/sim-phong-thuy">tìm SIM hợp tuổi</Link> cũng đã chấm sẵn phần Bát Cực cho
+        toàn bộ kho.
       </p>
 
       <h2 id="doc-ket-qua">Đọc kết quả sao cho đúng trọng tâm</h2>
@@ -237,11 +290,13 @@ export default function BatCucLinhSoPage() {
       />
 
       <ArticleSimTable
-        title="SIM đang còn hàng có cặp Thiên Y (68 · 86) ở đuôi"
+        title="SIM đang còn hàng đuôi Thiên Y (68 · 86), 4 số cuối không cặp hung"
         filter={{ suffixes: ["68", "86"] }}
         limit={8}
-        moreHref="/sim-loc-phat"
-        moreLabel="Xem toàn bộ kho SIM đuôi lộc phát 68 · 86"
+        variant="cards"
+        chiDuoiCat
+        moreHref={linkSimCoNangLuong("ThiênY")}
+        moreLabel="Xem thêm SIM có cặp Thiên Y trong kho"
         note="Thiên Y là năng lượng gắn với tài lộc trong Bát Cực Linh Số, ứng với 8 cặp số trong đó 68 và 86 là hai cặp phổ biến nhất trên thị trường."
       />
 
@@ -296,9 +351,11 @@ export default function BatCucLinhSoPage() {
       </ul>
 
       <p>
-        Khi đã chọn được năng lượng mong muốn, cách nhanh nhất là mở{" "}
-        <Link href="/sim-phong-thuy">công cụ tìm SIM hợp tuổi</Link>, chọn năng lượng cần có và
-        để hệ thống lọc trong{" "}
+        Khi đã biết năng lượng mong muốn, cách nhanh nhất là soi số ở đầu bài rồi bấm nút xem
+        SIM: kho mở ra đã lọc sẵn năng lượng đó. Trong{" "}
+        <Link href="/sim-phong-thuy">công cụ tìm SIM hợp tuổi</Link>, Quý khách chọn mục tiêu
+        Tài lộc, Công danh, Tình duyên hay Quý nhân; mỗi mục tiêu ứng với một nhóm năng lượng
+        cát. Muốn xem rộng hơn, mời vào{" "}
         <Link href="/mua-sim-gia-re">kho SIM MobiFone</Link> đang còn hàng.
       </p>
     </ArticleShell>

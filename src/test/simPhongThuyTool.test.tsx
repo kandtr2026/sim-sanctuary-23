@@ -168,3 +168,33 @@ describe("SimHopTuoiTool — bộ lọc gửi đúng giá trị vừa chọn", (
     expect(last(urls).get("lich")).toBe("al");
   });
 });
+
+describe("SimHopTuoiTool — bộ lọc Bát Cực từ URL (link từ bài Bát Cực Linh Số)", () => {
+  it("nlPhaiCo trên URL được gửi lên API và bỏ được bằng nút 'Bỏ lọc'", async () => {
+    currentParams = new URLSearchParams(`nlPhaiCo=${encodeURIComponent("ThiênY")}&nlLoaiTru=xyz`);
+    const urls = stubApi();
+    render(createElement(SimHopTuoiTool));
+    await waitFor(() => expect(urls.length).toBe(1));
+    expect(last(urls).get("nlPhaiCo")).toBe("ThiênY");
+    expect(last(urls).get("nlLoaiTru")).toBeNull();
+    expect(await screen.findByText("Có Thiên Y")).toBeTruthy();
+
+    // Đổi bộ lọc khác vẫn giữ năng lượng
+    fireEvent.click(screen.getByRole("button", { name: "Dưới 1.000.000đ" }));
+    await waitFor(() => expect(urls.length).toBe(2));
+    expect(last(urls).get("nlPhaiCo")).toBe("ThiênY");
+
+    fireEvent.click(screen.getByRole("button", { name: /Bỏ lọc/ }));
+    await waitFor(() => expect(urls.length).toBe(3));
+    expect(last(urls).get("nlPhaiCo")).toBeNull();
+    expect(screen.queryByText("Có Thiên Y")).toBeNull();
+  });
+
+  it("không có param → không gửi nl*", async () => {
+    const urls = stubApi();
+    render(createElement(SimHopTuoiTool));
+    await waitFor(() => expect(urls.length).toBe(1));
+    expect(last(urls).get("nlPhaiCo")).toBeNull();
+    expect(last(urls).get("nlChuDao")).toBeNull();
+  });
+});
