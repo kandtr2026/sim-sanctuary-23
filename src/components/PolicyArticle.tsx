@@ -141,7 +141,7 @@ export const POLICY_DOCS: Record<string, PolicyDoc> = {
     slug: "chinh-sach-giao-hang",
     title: "Chính sách giao hàng",
     description:
-      "Chính sách giao SIM của CHONSOMOBIFONE.COM: thời gian giao hàng nội thành TP.HCM và các tỉnh, phí giao hàng, thanh toán COD, kiểm tra khi nhận và đổi trả.",
+      "Chính sách giao SIM của CHONSOMOBIFONE.COM: thời gian giao hàng toàn quốc trong 30 phút, phí giao hàng, thanh toán COD, kiểm tra khi nhận và đổi trả.",
     intro:
       "CHONSOMOBIFONE giao SIM toàn quốc. Dưới đây là thời gian, phạm vi, chi phí giao hàng và quy trình kiểm tra khi nhận SIM.",
     blocks: [
@@ -149,9 +149,7 @@ export const POLICY_DOCS: Record<string, PolicyDoc> = {
       {
         type: "ul",
         items: [
-          "Nội thành TP. Hồ Chí Minh: giao trong 30 phút làm việc.",
-          "Nội thành Hà Nội và các thành phố lớn: 1 ngày làm việc.",
-          "Các tỉnh thành khác: 1 – 3 ngày làm việc qua chuyển phát nhanh.",
+          "Toàn quốc: giao sim trong 30 phút.",
           "Đơn xác nhận sau 20:00 sẽ được xử lý vào sáng ngày làm việc kế tiếp.",
         ],
       },

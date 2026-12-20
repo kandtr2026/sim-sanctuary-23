@@ -11,8 +11,8 @@ import { MessageCircle, Phone, ShieldCheck, Store, Truck, UserCheck } from "luci
 const COMMITMENTS = [
   {
     icon: Truck,
-    title: "Giao miễn phí nội thành",
-    text: "Giao sim nội thành TP.HCM trong 30 phút, miễn phí giao.",
+    title: "Giao miễn phí 30 phút",
+    text: "Giao sim toàn quốc trong 30 phút, miễn phí giao.",
   },
   {
     icon: ShieldCheck,
@@ -33,7 +33,7 @@ const COMMITMENTS = [
 
 const STEPS = [
   { title: "Chọn và giữ số", text: "Chọn số trên web, nhắn Zalo 0933.686.666 để giữ số." },
-  { title: "Nhận sim tận nơi", text: "Giao sim nội thành TP.HCM trong 30 phút, miễn phí giao." },
+  { title: "Nhận sim tận nơi", text: "Giao sim toàn quốc trong 30 phút, miễn phí giao." },
   { title: "Kiểm tra và thanh toán", text: "Kiểm tra số, đăng ký chính chủ rồi trả tiền." },
 ];
 

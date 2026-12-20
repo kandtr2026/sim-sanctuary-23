@@ -19,7 +19,7 @@ export const faqData = [
   {
     question: 'Làm sao để đăng ký chính chủ SIM?',
     answer:
-      'Sau khi nhận SIM, Quý khách đăng ký chính chủ tại cửa hàng Mobifone hoặc qua ứng dụng My Mobifone. Đội ngũ tư vấn hỗ trợ thủ tục miễn phí. Quý khách cần chuẩn bị CCCD thẻ cứng (bản gốc) của người đứng tên SIM.',
+      'Nhân viên hỗ trợ đăng ký thông tin chính chủ tận nơi. Quý khách không cần ra cửa hàng. Quý khách cần chuẩn bị CCCD thẻ cứng (bản gốc) của người đứng tên SIM.',
   },
   {
     question: 'Phí giao hàng là bao nhiêu?',

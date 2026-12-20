@@ -37,7 +37,7 @@ export default async function ArticleStockSims({
     <div className="not-prose my-8">
       <CategoryFeaturedSims
         title="Sim MobiFone gợi ý"
-        description="Giao sim trong 30 phút tại nội thành TP.HCM, kiểm tra đúng số và thông tin chính chủ rồi mới trả tiền."
+        description="Giao sim toàn quốc trong 30 phút, kiểm tra đúng số và thông tin chính chủ rồi mới trả tiền."
         sims={sims}
         withJsonLd={false}
       />

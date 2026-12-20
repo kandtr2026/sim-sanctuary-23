@@ -9,12 +9,12 @@ const COMMITMENTS = [
   {
     icon: ShieldCheck,
     title: "Nhận SIM, kiểm tra rồi mới trả tiền",
-    text: "Ship COD nội thành: cầm SIM, kích hoạt thử rồi mới thanh toán.",
+    text: "Quý khách nhận sim, kiểm tra đúng số và thông tin chính chủ rồi mới trả tiền.",
   },
   {
     icon: BadgeCheck,
     title: "Đăng ký thông tin chính chủ 100%",
-    text: "Hỗ trợ đăng ký thông tin chính chủ qua cửa hàng MobiFone / app My MobiFone.",
+    text: "Nhân viên đến tận nơi hỗ trợ đăng ký, Quý khách không cần ra cửa hàng.",
   },
   {
     icon: Tag,
