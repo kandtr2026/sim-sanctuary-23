@@ -94,7 +94,7 @@ const buildFaq = (hanh: NguHanh) => {
     },
     {
       q: `Mua sim hợp mệnh ${hanh} có đăng ký thông tin chính chủ được không?`,
-      a: `Được. Toàn bộ sim tại CHONSOMOBIFONE.COM đều hỗ trợ đăng ký thông tin chính chủ. Quý khách nhận SIM, kiểm tra đúng số đã chọn rồi mới trả tiền. 30 phút giao toàn quốc.`,
+      a: `Được. Toàn bộ sim tại CHONSOMOBIFONE.COM đều hỗ trợ đăng ký thông tin chính chủ. Quý khách nhận SIM, kiểm tra đúng số đã chọn rồi mới trả tiền. Giao 30 phút nội thành TP.HCM.`,
     },
   ];
 };

@@ -11,20 +11,32 @@
  * which is the document that actually governs a sale.
  */
 export const faqData = [
+  // 4 câu cam kết dịch vụ (A Khoa duyệt 19/12/2026) — thay các câu cũ trùng ý về
+  // phí/thời gian giao hàng và đăng ký chính chủ.
+  {
+    question: 'Phí giao sim và thời gian giao như thế nào?',
+    answer:
+      'Sim được giao miễn phí trong 30 phút tại nội thành TP.HCM. Các tỉnh áp dụng theo chính sách giao hàng.',
+  },
+  {
+    question: 'Có được kiểm tra sim trước khi trả tiền không?',
+    answer:
+      'Có. Quý khách nhận sim, kiểm tra đúng số và thông tin chính chủ rồi mới trả tiền.',
+  },
+  {
+    question: 'Đăng ký thông tin chính chủ như thế nào?',
+    answer:
+      'Nhân viên hỗ trợ đăng ký thông tin chính chủ tận nơi. Quý khách không cần ra cửa hàng.',
+  },
+  {
+    question: 'Làm sao giữ số trước khi giao?',
+    answer:
+      'Quý khách chọn số với giá niêm yết trên web, sau đó nhắn Zalo 0933.686.666 để giữ số.',
+  },
   {
     question: 'Cách mua SIM số đẹp tại CHONSOMOBIFONE.COM?',
     answer:
       'Quý khách chọn số ưng ý, nhấn "MUA NGAY", điền thông tin nhận hàng rồi chờ nhân viên liên hệ xác nhận đơn. Thanh toán khi nhận SIM (COD) hoặc chuyển khoản trước.',
-  },
-  {
-    question: 'Làm sao để đăng ký chính chủ SIM?',
-    answer:
-      'Sau khi nhận SIM, Quý khách đăng ký chính chủ tại cửa hàng Mobifone hoặc qua ứng dụng My Mobifone. Đội ngũ tư vấn hỗ trợ thủ tục miễn phí. Quý khách cần chuẩn bị CCCD thẻ cứng (bản gốc) của người đứng tên SIM.',
-  },
-  {
-    question: 'Phí giao hàng là bao nhiêu?',
-    answer:
-      'Miễn phí giao hàng toàn quốc. Quý khách không phải trả thêm phí vận chuyển ngoài giá SIM đã xác nhận.',
   },
   {
     question: 'Có được đổi trả SIM không?',
@@ -39,10 +51,5 @@ export const faqData = [
   {
     question: 'Địa chỉ cửa hàng ở đâu?',
     answer: 'Cửa hàng tại 43A Đường số 9, Phường Tân Hưng, TP. Hồ Chí Minh. T2–T7: 8:00–17:00 (CN nghỉ).',
-  },
-  {
-    question: 'Thời gian giao hàng là bao lâu?',
-    answer:
-      '30 phút giao toàn quốc. Quý khách nhận SIM, kiểm tra rồi mới thanh toán (COD).',
   },
 ];

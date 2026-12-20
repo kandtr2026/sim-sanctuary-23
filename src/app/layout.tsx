@@ -22,7 +22,7 @@ const BASE_URL = "https://www.chonsomobifone.com";
 const STORE_MAPS_URL = "https://maps.google.com/?cid=4403900454697205571";
 const DEFAULT_TITLE = "CHONSOMOBIFONE.COM — Kho SIM số đẹp Mobifone uy tín";
 const DEFAULT_DESCRIPTION =
-  "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. 30 phút giao toàn quốc, đăng ký thông tin chính chủ. Hotline 0933.686.666.";
+  "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. Giao 30 phút nội thành TP.HCM, đăng ký thông tin chính chủ. Hotline 0933.686.666.";
 
 // LocalBusiness schema (P1-3). The old index.html only had a bare Organization;
 // the business has a physical TPHCM storefront, so `Store` (a LocalBusiness
@@ -121,7 +121,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description:
-      "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. 30 phút giao toàn quốc, đăng ký thông tin chính chủ.",
+      "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. Giao 30 phút nội thành TP.HCM, đăng ký thông tin chính chủ.",
     images: [
       {
         // URL tuyệt đối: metadataBase đã tự nối absolute cho path tương đối, nhưng
@@ -138,7 +138,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description:
-      "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. 30 phút giao toàn quốc, đăng ký thông tin chính chủ.",
+      "Kho SIM số đẹp Mobifone giá tốt: SIM tứ quý, phong thủy, tài lộc, năm sinh. Giao 30 phút nội thành TP.HCM, đăng ký thông tin chính chủ.",
     images: ["/share-banner.png?v=999"],
   },
   // Next's `verification.google` only emits one token, so render both through

@@ -67,7 +67,7 @@ const faqItems = [
   },
   {
     q: 'Bao lâu thì nhận được SIM?',
-    a: '30 phút giao toàn quốc. Quý khách nhận SIM, kiểm tra rồi mới thanh toán (COD).',
+    a: 'Giao 30 phút nội thành TP.HCM. Quý khách nhận SIM, kiểm tra rồi mới thanh toán (COD).',
   },
   {
     q: 'Số tôi đang xem có bị người khác mua mất không?',
@@ -251,7 +251,7 @@ export default async function MuaSimGiaRePage() {
               {[
                 { n: '1', t: 'Chọn số', d: 'Bấm vào dãy số Quý khách chọn ở kho phía trên. Mỗi số chỉ có một SIM.' },
                 { n: '2', t: 'Điền thông tin', d: 'Họ tên, số liên hệ, địa chỉ nhận. Không cần thanh toán trước.' },
-                { n: '3', t: 'Nhận SIM, trả tiền', d: 'COD khi nhận. 30 phút giao toàn quốc.' },
+                { n: '3', t: 'Nhận SIM, trả tiền', d: 'COD khi nhận. Giao 30 phút nội thành TP.HCM.' },
               ].map((step) => (
                 <li key={step.n} className="rounded-lg border border-border/60 bg-secondary/30 p-4">
                   <div className="mb-2 flex items-center gap-2">

@@ -63,7 +63,7 @@ const faqItems = [
   },
   {
     q: "Giao sim ngũ quý mất bao lâu?",
-    a: "30 phút giao toàn quốc. Quý khách chọn thanh toán COD lúc nhận hoặc chuyển khoản trước.",
+    a: "Giao 30 phút nội thành TP.HCM. Quý khách chọn thanh toán COD lúc nhận hoặc chuyển khoản trước.",
   },
 ];
 

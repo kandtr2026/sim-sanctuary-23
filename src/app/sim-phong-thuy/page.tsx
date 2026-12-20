@@ -88,7 +88,7 @@ const faqData = [
   {
     question: "Làm sao để đặt mua SIM sau khi xem kết quả?",
     answer:
-      "Quý khách bấm ĐẶT MUA ở số đã chọn, điền thông tin nhận hàng hoặc bấm Chat Zalo để nhân viên giữ số ngay. Giao SIM toàn quốc 30 phút, đăng ký thông tin chính chủ, nhận hàng kiểm tra mới thanh toán.",
+      "Quý khách bấm ĐẶT MUA ở số đã chọn, điền thông tin nhận hàng hoặc bấm Chat Zalo để nhân viên giữ số ngay. Giao 30 phút nội thành TP.HCM, đăng ký thông tin chính chủ, nhận hàng kiểm tra mới thanh toán.",
   },
 ];
 

@@ -46,7 +46,7 @@ const faqItems: FaqItem[] = [
   },
   {
     q: "Giao sim phong thủy mất bao lâu?",
-    a: "30 phút giao toàn quốc. Quý khách nhận SIM, kiểm tra rồi mới thanh toán (COD).",
+    a: "Giao 30 phút nội thành TP.HCM. Quý khách nhận SIM, kiểm tra rồi mới thanh toán (COD).",
   },
 ];
 

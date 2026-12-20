@@ -18,7 +18,7 @@ const TAG = "Tiến lên";
 
 const TITLE = "Sim Tiến Lên Mobifone | Đuôi 1234, 3456, 6789 Giá Rõ";
 const DESCRIPTION =
-  "Sim tiến lên Mobifone có đuôi số đi lên đều: 789, 3456, 1357, 05.06.07. Đọc trôi, khách nhớ nhanh. Giá niêm yết công khai, 30 phút giao toàn quốc.";
+  "Sim tiến lên Mobifone có đuôi số đi lên đều: 789, 3456, 1357, 05.06.07. Đọc trôi, khách nhớ nhanh. Giá niêm yết công khai, giao 30 phút nội thành TP.HCM.";
 const CANONICAL = `${BASE_URL}/sim-tien-len`;
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -23,7 +23,7 @@ const IntroSection = ({ simCount = 0 }: IntroSectionProps) => {
     { Icon: Sparkles, value: simLabel, label: 'SIM số đẹp' },
     { Icon: Users, value: '100.000+', label: 'Khách hàng' },
     { Icon: Trophy, value: '10 Năm', label: 'Kinh nghiệm' },
-    { Icon: Clock, value: '30 phút', label: 'Giao toàn quốc' },
+    { Icon: Clock, value: '30 phút', label: 'Giao nội thành TP.HCM' },
   ];
 
   return (

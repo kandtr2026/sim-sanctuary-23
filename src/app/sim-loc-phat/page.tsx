@@ -12,12 +12,12 @@ const CANONICAL = "https://www.chonsomobifone.com/sim-loc-phat";
 export const metadata: Metadata = {
   title: "Sim Lộc Phát 68 86 | Kho Sim Lộc Phát Mobifone",
   description:
-    "Quý khách chọn sim lộc phát Mobifone đuôi 68, 86, 6868, 6688. Giá niêm yết công khai, đăng ký thông tin chính chủ, 30 phút giao toàn quốc.",
+    "Quý khách chọn sim lộc phát Mobifone đuôi 68, 86, 6868, 6688. Giá niêm yết công khai, đăng ký thông tin chính chủ, giao 30 phút nội thành TP.HCM.",
   alternates: { canonical: CANONICAL },
   openGraph: {
     title: "Sim Lộc Phát 68 86 | Kho Sim Lộc Phát Mobifone",
     description:
-      "Quý khách chọn sim lộc phát Mobifone đuôi 68, 86, 6868, 6688. Giá niêm yết công khai, đăng ký thông tin chính chủ, 30 phút giao toàn quốc.",
+      "Quý khách chọn sim lộc phát Mobifone đuôi 68, 86, 6868, 6688. Giá niêm yết công khai, đăng ký thông tin chính chủ, giao 30 phút nội thành TP.HCM.",
     url: CANONICAL,
     type: "website",
     locale: "vi_VN",

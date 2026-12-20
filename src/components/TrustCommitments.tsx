@@ -8,13 +8,13 @@ import { BadgeCheck, RefreshCw, ShieldCheck, Tag, Truck } from "lucide-react";
 const COMMITMENTS = [
   {
     icon: ShieldCheck,
-    title: "Nhận SIM, kiểm tra rồi mới trả tiền",
-    text: "Ship COD nội thành: cầm SIM, kích hoạt thử rồi mới thanh toán.",
+    title: "Kiểm tra trước khi trả tiền",
+    text: "Quý khách nhận sim, kiểm tra đúng số và thông tin chính chủ rồi mới trả tiền.",
   },
   {
     icon: BadgeCheck,
-    title: "Đăng ký thông tin chính chủ 100%",
-    text: "Hỗ trợ đăng ký thông tin chính chủ qua cửa hàng MobiFone / app My MobiFone.",
+    title: "Đăng ký chính chủ tận nơi",
+    text: "Nhân viên đến tận nơi hỗ trợ đăng ký, Quý khách không cần ra cửa hàng.",
   },
   {
     icon: Tag,
@@ -23,8 +23,8 @@ const COMMITMENTS = [
   },
   {
     icon: Truck,
-    title: "30 phút giao toàn quốc",
-    text: "Giao SIM tận nơi trong 30 phút — COD, nhận kiểm tra rồi mới trả tiền.",
+    title: "Giao miễn phí nội thành",
+    text: "Giao sim nội thành TP.HCM trong 30 phút, miễn phí giao.",
   },
   {
     icon: RefreshCw,
