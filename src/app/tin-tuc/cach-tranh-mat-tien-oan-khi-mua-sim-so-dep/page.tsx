@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
 import { articleOgImages } from "@/lib/articleSeo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const TITLE = "Cách Tránh Mất Tiền Oan Khi Mua Sim Số Đẹp";
 const DESCRIPTION =
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: _og.twitter,
 };
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function TinTucBai5Page() {
   return (
@@ -113,6 +117,8 @@ export default function TinTucBai5Page() {
               của CHONSOMOBIFONE.COM.
             </p>
           </div>
+
+          <ArticleStockSims />
         </article>
       </main>
 

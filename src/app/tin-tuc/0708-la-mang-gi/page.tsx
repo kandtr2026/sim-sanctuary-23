@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
 import { articleOgImages } from "@/lib/articleSeo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const TITLE = "0708 Là Mạng Gì? 0708 Là MobiFone — Đổi Từ 01208";
 const DESCRIPTION =
@@ -47,6 +48,9 @@ const faqJsonLd = {
     acceptedAnswer: { "@type": "Answer", text: item.a },
   })),
 };
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function DauSo0708LaMangGiPage() {
   return (
@@ -161,6 +165,8 @@ export default function DauSo0708LaMangGiPage() {
               </div>
             </section>
           </div>
+
+          <ArticleStockSims filter={{ prefixes: ["0708"] }} />
         </article>
       </main>
 

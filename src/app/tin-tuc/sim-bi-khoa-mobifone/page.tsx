@@ -3,6 +3,7 @@ import ArticleShell, { type FaqItem } from "@/components/blog/ArticleShell";
 import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("sim-bi-khoa-mobifone");
 export const metadata = articleMetadata(article);
@@ -89,6 +90,9 @@ const faq: FaqItem[] = [
     a: "Có. SIM trả trước không phát sinh nạp thẻ sẽ hết hạn gọi rồi hết hạn nghe, và sau thời gian giữ số thì bị thu hồi — kể cả số tứ quý hay ngũ quý giá trị cao. Đây là lý do nên đặt lịch nạp một mệnh giá nhỏ định kỳ cho những số giữ mà ít dùng.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function SimBiKhoaPage() {
   return (
@@ -273,6 +277,8 @@ export default function SimBiKhoaPage() {
         MobiFone trong năm 2026. Chính sách có thể thay đổi — gọi 18001090 khi cần xác nhận trường
         hợp cụ thể.
       </Note>
+
+      <ArticleStockSims />
     </ArticleShell>
   );
 }

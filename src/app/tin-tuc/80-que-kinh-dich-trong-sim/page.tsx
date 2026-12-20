@@ -4,6 +4,7 @@ import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
 import { HEXAGRAMS, getHexagramFromSuffix, type HexagramLevel } from "@/lib/hexagrams";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("80-que-kinh-dich-trong-sim");
 export const metadata = articleMetadata(article);
@@ -59,6 +60,9 @@ const faq: FaqItem[] = [
     a: "Có. Công cụ tìm SIM hợp tuổi trên chonsomobifone.com đã tính sẵn quẻ cho toàn bộ kho số và cộng vào điểm tổng, nên Quý khách không phải tự tính tay từng số.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function QueKinhDichPage() {
   return (
@@ -266,6 +270,8 @@ export default function QueKinhDichPage() {
         <Link href="/mua-sim-gia-re">kho SIM MobiFone</Link> đang còn hàng và xếp số phù hợp nhất
         lên đầu.
       </p>
+
+      <ArticleStockSims phongThuy />
     </ArticleShell>
   );
 }

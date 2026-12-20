@@ -19,15 +19,25 @@ export default function CategoryFeaturedSims({
   title,
   sims,
   pageUrl,
+  description,
+  withJsonLd = true,
 }: {
   title: string;
   sims: NormalizedSIM[];
   pageUrl?: string;
+  /** Câu dẫn dưới tiêu đề. Không truyền → giữ câu mặc định cũ. */
+  description?: string;
+  /**
+   * Phát ItemList/Product JSON-LD (mặc định có). Trang bài viết tắt đi — đánh dấu
+   * sản phẩm nên nằm ở trang bán, không nằm trong bài kiến thức (cùng lý do
+   * ArticleSimTable không phát schema).
+   */
+  withJsonLd?: boolean;
 }) {
   const rows = (sims ?? []).filter((s) => s.price > 0);
   if (rows.length === 0) return null;
 
-  const itemListJsonLd = buildSimItemListJsonLd(title, rows, pageUrl);
+  const itemListJsonLd = withJsonLd ? buildSimItemListJsonLd(title, rows, pageUrl) : null;
 
   return (
     <>
@@ -37,7 +47,8 @@ export default function CategoryFeaturedSims({
       >
         <h2 className="mb-1 text-base font-bold text-primary md:text-lg">{title}</h2>
         <p className="mb-3 text-xs text-muted-foreground">
-          Các số đang còn trong kho, giá niêm yết — Quý khách chọn số ưng ý rồi nhắn Zalo để chốt số.
+          {description ??
+            "Các số đang còn trong kho, giá niêm yết — Quý khách chọn số ưng ý rồi nhắn Zalo để chốt số."}
         </p>
 
         <div className="overflow-x-auto rounded-lg border border-border">
@@ -84,12 +95,14 @@ export default function CategoryFeaturedSims({
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      {itemListJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(itemListJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+      ) : null}
     </>
   );
 }

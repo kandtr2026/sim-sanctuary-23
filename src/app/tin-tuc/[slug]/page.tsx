@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { CalendarDays } from "lucide-react";
 import LeadMagnetCta from "@/components/LeadMagnetCta";
 import LocalServiceLinks from "@/components/LocalServiceLinks";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { getPostBySlug, getPublishedPosts } from "@/lib/blogPosts";
 import { coverForCategory, TIN_TUC_ARTICLES } from "@/content/tinTucArticles";
@@ -163,6 +164,9 @@ export default async function BlogPostPage({
             // unmoderated user input.
             dangerouslySetInnerHTML={{ __html: post.content_html }}
           />
+
+          {/* Sim thật từ kho, cuối thân bài — trước CTA và bài liên quan. */}
+          <ArticleStockSims />
 
           <div className="mt-10">
             <LeadMagnetCta

@@ -3,6 +3,7 @@ import ArticleShell, { type FaqItem } from "@/components/blog/ArticleShell";
 import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("kiem-tra-sim-chinh-chu-mobifone");
 export const metadata = articleMetadata(article);
@@ -79,6 +80,9 @@ const faq: FaqItem[] = [
     a: "Theo hướng dẫn của MobiFone, thuê bao đã đăng ký bằng VNeID mức 2 hoặc CCCD gắn chip thì không phải xác thực lại, trừ trường hợp thay đổi thiết bị đang dùng SIM. Cách chắc chắn nhất là soạn TTTB gửi 1414 để xem trạng thái hiện tại của thuê bao.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function KiemTraSimChinhChuPage() {
   return (
@@ -283,6 +287,8 @@ export default function KiemTraSimChinhChuPage() {
         , cùng Thông tư 08/2026/TT-BKHCN hướng dẫn xác thực thông tin thuê bao di động mặt đất. Các
         mốc thời gian do nhà mạng thông báo có thể được điều chỉnh — khi cần chắc chắn, gọi 18001090.
       </Note>
+
+      <ArticleStockSims />
     </ArticleShell>
   );
 }

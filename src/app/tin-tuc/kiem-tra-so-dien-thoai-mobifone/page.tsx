@@ -3,6 +3,7 @@ import ArticleShell, { type FaqItem } from "@/components/blog/ArticleShell";
 import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("kiem-tra-so-dien-thoai-mobifone");
 export const metadata = articleMetadata(article);
@@ -66,6 +67,9 @@ const faq: FaqItem[] = [
     a: "Số thuê bao được in trên phôi SIM hoặc trên bao bì đi kèm. Nếu đã bỏ phôi, hãy gắn SIM vào máy rồi dùng cách TTTB gửi 1414 — cách này hoạt động ngay khi SIM vừa nhận được tín hiệu.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function KiemTraSoMobifonePage() {
   return (
@@ -234,6 +238,8 @@ export default function KiemTraSoMobifonePage() {
         . Các cú pháp không được nhà mạng công bố chính thức đã được ghi rõ trong bài. Cú pháp và
         chính sách có thể thay đổi — khi cần chắc chắn, hãy gọi 18001090 để xác nhận.
       </Note>
+
+      <ArticleStockSims />
     </ArticleShell>
   );
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 export interface PrefixArticleConfig {
   prefix: string;
@@ -158,6 +159,8 @@ export function PrefixArticle({ config }: { config: PrefixArticleConfig }) {
               </div>
             </section>
           </div>
+
+          <ArticleStockSims filter={{ prefixes: [config.prefix] }} />
         </article>
       </main>
 

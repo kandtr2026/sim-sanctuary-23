@@ -4,6 +4,7 @@ import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import TrustCommitments from "@/components/TrustCommitments";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("mua-sim-so-dep-o-dau-uy-tin");
 export const metadata = articleMetadata(article);
@@ -100,6 +101,9 @@ const faq: FaqItem[] = [
     a: "Được, và phần lớn SIM số đẹp trên thị trường đều là SIM đã hoà mạng trước đó. Điều cần kiểm là SIM còn hoạt động, không nợ cước, không ràng buộc gói cam kết, và chuyển được quyền sử dụng đăng ký thông tin chính chủ người mua.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function MuaSimOdauUyTinPage() {
   return (
@@ -253,6 +257,8 @@ export default function MuaSimOdauUyTinPage() {
         dung phong thuỷ trên site được trình bày như tri thức dân gian, để Quý khách tham khảo khi
         chọn giữa những số cùng tầm giá — không phải lời khuyên tài chính.
       </Note>
+
+      <ArticleStockSims />
     </ArticleShell>
   );
 }

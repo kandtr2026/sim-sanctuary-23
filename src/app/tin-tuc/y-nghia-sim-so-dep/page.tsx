@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
 import { articleOgImages } from "@/lib/articleSeo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const TITLE = "Ý Nghĩa Số Điện Thoại – Sim Số Như Thế Nào Là Đẹp?";
 const DESCRIPTION =
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: _og.twitter,
 };
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function TinTucBai1Page() {
   return (
@@ -201,6 +205,8 @@ export default function TinTucBai1Page() {
               Một điều xin lưu ý: SIM số đẹp và SIM phù hợp không phải lúc nào cũng là một. Có người trả khoản tiền lớn cho một dãy số nổi bật nhưng chưa kịp đối chiếu với tuổi và bản mệnh của người sẽ dùng số. Trước khi chốt, mời Quý khách dành thêm ít phút soi lại dãy số theo các tiêu chí trong bài — hoặc để đội ngũ tư vấn của CHONSOMOBIFONE.COM cùng xem.
             </p>
           </section>
+
+          <ArticleStockSims phongThuy />
         </article>
       </main>
 

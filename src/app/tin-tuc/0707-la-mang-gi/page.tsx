@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   twitter: _og.twitter,
 };
 
+// Khối "Sim MobiFone gợi ý" (ArticleStockSims, render trong PrefixArticle) đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
+
 export default function Page() {
   return <PrefixArticle config={config} />;
 }

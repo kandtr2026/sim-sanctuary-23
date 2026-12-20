@@ -5,6 +5,7 @@ import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
 import { buildProfile, scoreSim } from "@/lib/simHopTuoi";
 import { analyzeDigits, detectNetwork, detectSimTags, formatSIMNumber, type NormalizedSIM } from "@/lib/simUtils";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("cach-tinh-diem-sim-phong-thuy");
 export const metadata = articleMetadata(article);
@@ -110,6 +111,9 @@ const faq: FaqItem[] = [
     a: "Không nên. Điểm phong thuỷ là niềm tin dân gian, còn giá trị thực dụng của một số nằm ở chỗ dễ nhớ, dễ đọc qua điện thoại và phù hợp ngân sách. Cách dùng hợp lý là lọc theo ngân sách và độ dễ nhớ trước, rồi dùng điểm để chọn giữa các số đã ngang nhau.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function CachTinhDiemSimPage() {
   return (
@@ -350,6 +354,8 @@ export default function CachTinhDiemSimPage() {
           <Link href="/tin-tuc/gia-sim-so-dep-mobifone">giá SIM số đẹp MobiFone</Link>.
         </li>
       </ul>
+
+      <ArticleStockSims phongThuy />
     </ArticleShell>
   );
 }

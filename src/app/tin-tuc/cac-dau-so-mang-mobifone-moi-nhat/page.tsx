@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
 import { articleOgImages } from "@/lib/articleSeo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const TITLE = "Các Đầu Số Mobifone Mới Nhất – Danh Sách Đầy Đủ & Ý Nghĩa";
 const DESCRIPTION =
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: _og.twitter,
 };
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function TinTucBai6Page() {
   return (
@@ -106,6 +110,8 @@ export default function TinTucBai6Page() {
               tại CHONSOMOBIFONE.COM: giá niêm yết công khai, giao hàng toàn quốc và hỗ trợ đăng ký thông tin chính chủ.
             </p>
           </div>
+
+          <ArticleStockSims />
         </article>
       </main>
 

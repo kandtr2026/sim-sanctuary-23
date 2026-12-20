@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { buildArticle, buildBreadcrumb } from "@/lib/seo";
 import { articleOgImages } from "@/lib/articleSeo";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const TITLE = "Ý Nghĩa Các Con Số Từ 1 Đến 9 Trong Phong Thủy";
 const DESCRIPTION =
@@ -24,6 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: _og.twitter,
 };
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function TinTucBai3Page() {
   return (
@@ -277,6 +281,8 @@ export default function TinTucBai3Page() {
               để đối chiếu theo tuổi và mệnh trước khi quyết định.
             </p>
           </div>
+
+          <ArticleStockSims phongThuy />
         </article>
       </main>
 

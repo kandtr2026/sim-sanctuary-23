@@ -3,6 +3,7 @@ import ArticleShell, { type FaqItem } from "@/components/blog/ArticleShell";
 import { DataTable, KeyPoints, Note } from "@/components/blog/ArticleBits";
 import { articleMetadata } from "@/lib/articleSeo";
 import { getArticle } from "@/content/tinTucArticles";
+import ArticleStockSims from "@/components/blog/ArticleStockSims";
 
 const article = getArticle("chuyen-mang-giu-so-sang-mobifone");
 export const metadata = articleMetadata(article);
@@ -91,6 +92,9 @@ const faq: FaqItem[] = [
     a: "Sau khi chuyển mạng giữ số, đầu số không còn cho biết nhà mạng. Quý khách tra cứu trên cổng thông tin của Cục Viễn thông để biết số đó hiện thuộc nhà mạng nào.",
   },
 ];
+
+// Khối "Sim MobiFone gợi ý" cuối bài đọc kho thật → ISR mỗi giờ (như gia-sim-so-dep-mobifone).
+export const revalidate = 3600;
 
 export default function ChuyenMangGiuSoPage() {
   return (
@@ -262,6 +266,8 @@ export default function ChuyenMangGiuSoPage() {
         . Mức phí và bước xác nhận qua đầu số 1441 chưa được nhà mạng công bố chính thức nên bài viết
         ghi rõ mức độ chắc chắn; gọi 18001090 để xác nhận.
       </Note>
+
+      <ArticleStockSims />
     </ArticleShell>
   );
 }
