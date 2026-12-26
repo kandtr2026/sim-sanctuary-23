@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import {
-  Phone,
-  MessageCircle,
-  Star,
-  CheckCircle,
-  ChevronRight,
-} from "lucide-react";
+import { Phone, MessageCircle, CheckCircle, ChevronRight } from "lucide-react";
 import type { NormalizedSIM } from "@/lib/simUtils";
 import { formatPrice } from "@/lib/simUtils";
 import { formatSimQuyAware } from "@/lib/simDisplay";
@@ -21,15 +15,28 @@ import {
 import { BASE_URL, buildBreadcrumb } from "@/lib/seo";
 import { describeSimTags, primaryTagMeta } from "@/lib/simMeta";
 import TrustCommitments from "@/components/TrustCommitments";
-import SIMCardNew from "@/components/SIMCardNew";
 import PhongThuyStory from "./PhongThuyStory";
 import GoiYSimTot from "./GoiYSimTot";
+import ExpandableSimGrid from "./ExpandableSimGrid";
+import HoldSimButton from "./HoldSimButton";
+import SimStickyBar from "./SimStickyBar";
+import SimSoldView from "./SimSoldView";
 import SoVuaXem from "@/components/SoVuaXem";
-import { diemTongHop } from "@/lib/phongThuy";
+import { diemTongHop, nguHanhCuaSo } from "@/lib/phongThuy";
 import { KHO_229K_BAT } from "@/lib/kho229k";
+import {
+  dauSoLinkFor,
+  holdSimMessage,
+  isValidSimDigits,
+  menhLinkFor,
+  priceBandLinkFor,
+  simSubline,
+} from "@/lib/simLienQuan";
 
 // ISR: mỗi trang số làm tươi mỗi 5 phút. Số đã bán → lần regenerate kế tiếp
-// `findSimByDigits` trả null → notFound(), trang chuyển 404. dynamicParams=true
+// `findSimByDigits` trả null → trang "số đã có chủ" (HTTP 200, noindex, 6 số
+// cùng nét còn hàng — task 26/12 mục A). Dãy không phải số 10 chữ số → 404 như
+// cũ. dynamicParams=true
 // (mặc định) nên số ngoài tập prerender vẫn render on-demand cho khách bấm từ
 // thẻ/Zalo — chỉ số "giá trị cao" mới được index (xem robots trong metadata).
 export const revalidate = 300;
@@ -53,9 +60,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { digits } = await params;
   const sim = await findSimByDigits(digits);
   if (!sim) {
+    if (!isValidSimDigits(digits)) {
+      return {
+        title: { absolute: "Không tìm thấy số | CHONSOMOBIFONE.COM" },
+        robots: { index: false, follow: true },
+      };
+    }
+    // Số đã bán: 200 + noindex,follow, canonical về chính nó (không về trang chủ).
+    const soldFormatted = formatSimQuyAware(digits);
+    const soldCanonical = `/sim/${digits}`;
+    const soldTitle = `Sim ${soldFormatted} đã có chủ`;
+    const soldDescription = `${soldFormatted} vừa có chủ nhân. Bên em giữ sẵn vài số cùng nét cho Quý khách.`;
     return {
-      title: { absolute: "Không tìm thấy số | CHONSOMOBIFONE.COM" },
+      title: { absolute: `${soldTitle} | CHONSOMOBIFONE.COM` },
+      description: soldDescription,
+      alternates: { canonical: soldCanonical },
       robots: { index: false, follow: true },
+      openGraph: {
+        type: "website",
+        title: soldTitle,
+        description: soldDescription,
+        url: `${BASE_URL}${soldCanonical}`,
+        images: [{ url: `${BASE_URL}/share-banner.png?v=999`, width: 1200, height: 630 }],
+      },
     };
   }
 
@@ -96,7 +123,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function SimDetailPage({ params }: Props) {
   const { digits } = await params;
   const sim = await findSimByDigits(digits);
-  if (!sim) notFound();
+  if (!sim) {
+    if (!isValidSimDigits(digits)) notFound();
+    return <SimSoldView digits={digits} />;
+  }
 
   const formatted = formatSimQuyAware(sim.rawDigits);
   const carrier = carrierLabel(sim);
@@ -169,14 +199,24 @@ export default async function SimDetailPage({ params }: Props) {
     { name: `SIM ${formatted}`, path: canonical },
   ]);
 
+  // Hero (task 26/12 mục B): dòng nhỏ dưới H1 + link danh mục liên quan.
+  const hanh = nguHanhCuaSo(sim.rawDigits).chinh;
+  const subline = simSubline({ carrier, primaryTag: primary?.label ?? null, hanh });
+  const holdMessage = holdSimMessage(formatted, priceLabel);
+  const categoryLinks = [
+    dauSoLinkFor(sim.rawDigits),
+    priceBandLinkFor(sim.price),
+    menhLinkFor(sim.rawDigits),
+  ].filter((x): x is NonNullable<typeof x> => x !== null);
+
   return (
     <>
-      <main className="min-h-screen bg-background pb-[calc(var(--sticky-cta-height)+16px)] md:pb-0">
-        {/* ── Hero: số + giá + CTA ─────────────────────────────────────────── */}
+      <main className="min-h-screen bg-background">
+        {/* ── Hồ sơ số: số + giá + CTA ─────────────────────────────────────── */}
         <section className="relative bg-gradient-to-b from-primary via-primary-dark to-primary text-primary-foreground">
-          <div className="container mx-auto px-4 py-8 md:py-10">
-            {/* Breadcrumb hiển thị */}
-            <nav aria-label="Breadcrumb" className="mb-5">
+          <div className="container mx-auto px-4 py-6 md:py-10">
+            {/* Breadcrumb hiển thị — ẩn ở ≤ 640px (JSON-LD BreadcrumbList vẫn giữ). */}
+            <nav aria-label="Breadcrumb" className="mb-5 hidden sm:block">
               <ol className="flex flex-wrap items-center gap-1 text-xs text-primary-foreground/70">
                 <li>
                   <Link href="/" className="hover:text-gold">Trang chủ</Link>
@@ -194,68 +234,42 @@ export default async function SimDetailPage({ params }: Props) {
               </ol>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {carrier && (
-                <span className="inline-flex items-center rounded bg-primary-foreground/15 px-2 py-0.5 text-xs font-semibold">
-                  {carrier}
-                </span>
-              )}
-              {sim.isVIP && (
-                <span className="inline-flex items-center gap-1 rounded bg-gold/20 px-2 py-0.5 text-xs font-semibold text-gold">
-                  <Star className="h-3 w-3" /> Số VIP
-                </span>
-              )}
-              {tagMetas.map((t) => (
-                <span
-                  key={t.label}
-                  className="inline-flex items-center rounded bg-primary-foreground/10 px-2 py-0.5 text-xs font-medium text-primary-foreground/90"
-                >
-                  {t.label}
-                </span>
-              ))}
-            </div>
+            <h1 className="sim-number-h1">{formatted}</h1>
+            {subline && <p className="mt-1.5 text-sm text-primary-foreground/80">{subline}</p>}
 
-            <h1 className="mt-3 font-mono text-3xl font-extrabold tracking-wider text-gold sm:text-4xl md:text-5xl">
-              {formatted}
-            </h1>
+            <p className="mt-4 inline-flex items-baseline rounded-lg border border-gold/60 px-3 py-1.5 text-xl font-bold text-primary-foreground">
+              {priceLabel}
+            </p>
+            <p className="mt-2 text-sm text-primary-foreground/85">
+              Nhận SIM, kiểm tra rồi mới thanh toán (COD).
+            </p>
 
-            <div className="mt-2 text-sm text-primary-foreground/85">
-              Giá bán:{" "}
-              <span className="text-xl font-bold text-primary-foreground">{priceLabel}</span>
-              {orderable ? " · nhận SIM kiểm tra rồi thanh toán" : " · liên hệ để nhận giá chính xác"}
-            </div>
-
-            {/* CTA: Zalo-first + gọi */}
+            {/* CTA: Zalo-first (chép câu giữ số) + gọi */}
             <div id="sim-hero-cta" className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-              <a
-                href={zaloHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-sim-number={sim.rawDigits}
-                aria-label={`Chat Zalo tư vấn SIM ${formatted}`}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 font-bold text-header-bg shadow-lg transition hover:-translate-y-0.5 hover:bg-gold-light"
+              <HoldSimButton
+                message={holdMessage}
+                simNumber={sim.rawDigits}
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gold px-6 py-3 font-bold text-header-bg shadow-lg transition hover:-translate-y-0.5 hover:bg-gold-light"
               >
-                <MessageCircle className="h-5 w-5" /> Nhắn Zalo giữ số này
-              </a>
+                <MessageCircle aria-hidden className="h-5 w-5" /> Giữ số {formatted} qua Zalo
+              </HoldSimButton>
               <a
                 href={`tel:${CALL_NUMBER}`}
+                data-sim-number={sim.rawDigits}
                 aria-label={`Gọi tư vấn hotline ${CALL_DISPLAY}`}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-primary-foreground/10 px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-foreground/20"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-primary-foreground/25 bg-primary-foreground/10 px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-foreground/20"
               >
-                <Phone className="h-5 w-5" /> Gọi {CALL_DISPLAY}
+                <Phone aria-hidden className="h-5 w-5" /> Gọi {CALL_DISPLAY}
               </a>
             </div>
-            <p className="mt-2 text-xs text-primary-foreground/70">
-              Gọi hay nhắn Zalo đều gặp đúng người bán số. Phản hồi trong ít phút.
-            </p>
           </div>
         </section>
 
-        <div className="container mx-auto space-y-10 px-4 py-8 md:space-y-12 md:py-10">
+        <div className="container mx-auto space-y-8 px-4 py-6 md:space-y-12 md:py-10">
           {/* ── Số vừa xem (giúp khách nhảy lại số đã xem, khỏi lạc) ─────────── */}
           <SoVuaXem current={{ d: sim.rawDigits, label: formatted, p: sim.price }} />
 
-          {/* ── Chấm điểm phong thủy — câu chuyện của con số ─────────────────── */}
+          {/* ── Chấm điểm phong thủy — GIỮ NGUYÊN, hiện đủ (luật 1) ─────────── */}
           <PhongThuyStory digits={sim.rawDigits} formatted={formatted} zaloHref={zaloHref} />
 
           {/* ── Ý nghĩa số ──────────────────────────────────────────────────── */}
@@ -316,14 +330,25 @@ export default async function SimDetailPage({ params }: Props) {
                   ))}
                 </ul>
               )}
+
+              {/* Link nội bộ: đầu số + tầm giá + mệnh — một dòng link chữ. */}
+              {categoryLinks.length > 0 && (
+                <p className="text-sm">
+                  {categoryLinks.map((l, i) => (
+                    <span key={l.href}>
+                      {i > 0 && <span className="px-1.5 text-muted-foreground/60">·</span>}
+                      <Link href={l.href} className="font-medium text-primary underline-offset-2 hover:underline">
+                        {l.label}
+                      </Link>
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           </section>
 
           {/* ── Cam kết ─────────────────────────────────────────────────────── */}
           <TrustCommitments />
-
-          {/* ── Gợi ý số hợp phong thủy hơn, cùng tầm giá ───────────────────── */}
-          <GoiYSimTot sims={goiY} curScore={curScore} />
 
           {/* ── Số cùng nhóm (link nội bộ sang /sim/*) ──────────────────────── */}
           {related.length > 0 && (
@@ -332,11 +357,7 @@ export default async function SimDetailPage({ params }: Props) {
                 <span className="h-8 w-1 rounded-full bg-primary" />
                 Số cùng nhóm {primary ? primary.label : `đầu ${sim.prefix3}`}
               </h2>
-              <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3 lg:grid-cols-4">
-                {related.map((s) => (
-                  <SIMCardNew key={s.id} sim={s} />
-                ))}
-              </div>
+              <ExpandableSimGrid sims={related} />
               {primary?.path && (
                 <p className="mt-3 text-sm">
                   <Link href={primary.path} className="font-medium text-primary underline-offset-2 hover:underline">
@@ -365,8 +386,18 @@ export default async function SimDetailPage({ params }: Props) {
               <li><Link href="/tra-cuu-sim" className="font-medium text-primary underline-offset-2 hover:underline">Tra cứu sim</Link></li>
             </ul>
           </section>
+
+          {/* ── "Số cùng nét, cùng tầm giá" — cuối trang, sau Cam kết (mục C*) ── */}
+          <GoiYSimTot sims={goiY} curScore={curScore} />
         </div>
       </main>
+
+      <SimStickyBar
+        simNumber={sim.rawDigits}
+        message={holdMessage}
+        summary={`${formatted} · ${priceLabel}`}
+        actionLabel="Giữ số"
+      />
 
       <script
         type="application/ld+json"

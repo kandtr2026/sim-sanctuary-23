@@ -25,6 +25,10 @@ const Navigation = () => {
   // để panel quản trị không bị rối (xem /admin/chien-dich, /admin/du-an, /admin/seo).
   if (pathname?.startsWith("/admin")) return null;
 
+  // Trang chi tiết số /sim/*: thanh menu dính thấp hơn (≤ 48px) để nhường màn
+  // hình cho số (task 26/12 mục B). Các trang khác giữ nguyên.
+  const compact = pathname?.startsWith("/sim/") ?? false;
+
   return (
     <nav className="bg-card sticky top-0 z-50 shadow-soft border-b border-border">
       <div className="container mx-auto px-4">
@@ -44,14 +48,14 @@ const Navigation = () => {
         </div>
 
         {/* Mobile Menu Toggle */}
-        <div className="lg:hidden flex items-center justify-between py-3">
+        <div className={`lg:hidden flex items-center justify-between ${compact ? "py-1" : "py-3"}`}>
           <span className="text-gold font-bold text-sm tracking-wide">DANH MỤC</span>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Đóng danh mục" : "Mở danh mục"}
-            className="p-2.5 rounded-xl bg-primary/90 text-primary-foreground transition-colors hover:bg-primary"
+            className={`${compact ? "p-2" : "p-2.5"} rounded-xl bg-primary/90 text-primary-foreground transition-colors hover:bg-primary`}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

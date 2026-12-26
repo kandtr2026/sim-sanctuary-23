@@ -1238,3 +1238,34 @@ export const getIndexableSimDigits = async (
   }
   return eligible.slice(0, cap).map((s) => getDigits(s));
 };
+/**
+ * Giá niêm yết CUỐI CÙNG của một số, BẤT KỂ trạng thái (kể cả `sold`) — chỉ để
+ * trang "số đã có chủ" chọn số cùng tầm giá. Không bao giờ dùng để bán: muốn
+ * biết số còn bán hay không phải gọi `findSimByDigits`. Chỉ ĐỌC (GET 1 hàng).
+ * Trả null khi không có dòng, giá 0, sai định dạng hoặc lỗi mạng.
+ */
+export const findLastKnownSimPrice = async (digits: string): Promise<number | null> => {
+  const clean = (digits || "").replace(/\D/g, "");
+  if (!/^0\d{9}$/.test(clean)) return null;
+  try {
+    const res = await fetchWithTimeout(
+      `${SUPABASE_REST}/sims?select=effective_price,final_price,original_price&raw_digits=eq.${clean}&limit=1`,
+      {
+        headers: {
+          apikey: SUPABASE_PUBLISHABLE_KEY,
+          Authorization: `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+        },
+        next: SIM_FETCH_CACHE,
+      },
+      FETCH_TIMEOUT_MS,
+    );
+    if (!res.ok) return null;
+    const rows = (await res.json()) as Pick<SimsDbRow, "effective_price" | "final_price" | "original_price">[];
+    const r = rows[0];
+    if (!r) return null;
+    const price = r.effective_price || r.final_price || r.original_price || 0;
+    return price > 0 ? price : null;
+  } catch {
+    return null;
+  }
+};

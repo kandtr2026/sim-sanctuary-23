@@ -45,6 +45,12 @@ interface SIMCardNewProps {
    * thẻ hiện như thường.
    */
   highlightQuyRun?: MidQuyRun;
+  /**
+   * Bỏ nút "Chat Zalo" + dòng micro-trust dưới nút: thẻ chỉ còn MỘT link (tới
+   * /sim/<số>). Dùng ở lưới gợi ý của trang /sim/* (task 26/12 mục D) — trang
+   * đó đã có nút Zalo gắn với số đang xem, mỗi thẻ thêm một nút là trùng.
+   */
+  hideZalo?: boolean;
 }
 
 /**
@@ -59,7 +65,7 @@ interface SIMCardNewProps {
  */
 export const formatDiscountAmount = (amount: number): string => `Giảm ${formatPrice(amount)}`;
 
-const SIMCardNew = ({ sim, quyFilter, searchQuery = '', birthDateDisplay, highlightQuyRun }: SIMCardNewProps) => {
+const SIMCardNew = ({ sim, quyFilter, searchQuery = '', birthDateDisplay, highlightQuyRun, hideZalo = false }: SIMCardNewProps) => {
   // Build rawNumber from ALL possible sources
   const rawNumber = (() => {
     const sources = [sim.rawDigits, sim.displayNumber, sim.formattedNumber];
@@ -332,28 +338,32 @@ const SIMCardNew = ({ sim, quyFilter, searchQuery = '', birthDateDisplay, highli
           </div>
         </div>
 
-        {/* Chat Zalo — pre-filled đúng số này. data-sim-number để listener (A6)
-            tự chèn "[Mã: campaign]" vào tin nhắn; KHÔNG tự dựng text ở đây.
-            aria-label động kèm số + giá để screen reader đọc đủ ngữ cảnh. */}
-        <a
-          href="https://zalo.me/0933686666"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-sim-number={searchDisplay || rawNumber}
-          aria-label={`Chat Zalo tư vấn số ${searchDisplay} giá ${formatPrice(sim.price)}`}
-          className="mt-1.5 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 py-2.5 text-sm font-semibold text-sky-400 transition hover:bg-sky-500/25"
-        >
-          <MessageCircle className="h-4 w-4 shrink-0" />
-          Chat Zalo
-        </a>
+        {!hideZalo && (
+          <>
+            {/* Chat Zalo — pre-filled đúng số này. data-sim-number để listener (A6)
+                tự chèn "[Mã: campaign]" vào tin nhắn; KHÔNG tự dựng text ở đây.
+                aria-label động kèm số + giá để screen reader đọc đủ ngữ cảnh. */}
+            <a
+              href="https://zalo.me/0933686666"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-sim-number={searchDisplay || rawNumber}
+              aria-label={`Chat Zalo tư vấn số ${searchDisplay} giá ${formatPrice(sim.price)}`}
+              className="mt-1.5 flex min-h-11 w-full items-center justify-center gap-1.5 rounded-md border border-sky-500/40 bg-sky-500/15 py-2.5 text-sm font-semibold text-sky-400 transition hover:bg-sky-500/25"
+            >
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              Chat Zalo
+            </a>
 
-        {/* Micro-trust cạnh CTA: nhắc cam kết chính chủ + giao nhanh ngay dưới nút. */}
-        <p
-          className="mt-1 text-center font-medium text-muted-foreground"
-          style={{ fontSize: 'clamp(10px, 1.8vw, 12px)', lineHeight: 1.3 }}
-        >
-          Đăng ký thông tin chính chủ · Giao 30 phút
-        </p>
+            {/* Micro-trust cạnh CTA: nhắc cam kết chính chủ + giao nhanh ngay dưới nút. */}
+            <p
+              className="mt-1 text-center font-medium text-muted-foreground"
+              style={{ fontSize: 'clamp(10px, 1.8vw, 12px)', lineHeight: 1.3 }}
+            >
+              Đăng ký thông tin chính chủ · Giao 30 phút
+            </p>
+          </>
+        )}
       </div>
     </>
   );

@@ -56,11 +56,21 @@ const classifyClick = (target: EventTarget | null): ConversionType | null => {
   return null;
 };
 
-/** Đọc data-sim-number từ phần tử click hoặc cha (cho card Zalo link). */
-const getSimNumber = (target: EventTarget | null): string | null => {
+/** Trang chi tiết số: "/sim/0778789997" → "0778789997"; trang khác → null. */
+export const simNumberFromPath = (pathname: string): string | null => {
+  const m = /^\/sim\/(0\d{9})\/?$/.exec(pathname || "");
+  return m ? m[1] : null;
+};
+
+/**
+ * Đọc data-sim-number từ phần tử click hoặc cha (cho card Zalo link). Không có
+ * thì, trên trang /sim/<số>, lấy chính số của trang — nút Zalo/Gọi ở header,
+ * footer, nút nổi trên trang số cũng được gắn đúng số khách đang xem.
+ */
+export const getSimNumber = (target: EventTarget | null, pathname = ""): string | null => {
   if (!(target instanceof Element)) return null;
   const el = target.closest("[data-sim-number]") as HTMLElement | null;
-  return el?.getAttribute("data-sim-number") ?? null;
+  return el?.getAttribute("data-sim-number") ?? simNumberFromPath(pathname);
 };
 
 /** Phát hiện vị trí CTA từ class/id của cha. */
@@ -135,7 +145,7 @@ export function useConversionTracker() {
       const attr = getAttribution();
 
       // T9/T11 — enrich
-      const simNumber = getSimNumber(e.target);
+      const simNumber = getSimNumber(e.target, window.location.pathname);
       const position = getPosition(e.target);
       const device = getDevice();
       const variant = type === "zalo" ? (getCardZaloVariant() ?? null) : null;

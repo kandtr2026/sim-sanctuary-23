@@ -144,7 +144,6 @@ export default function PhongThuyStory({ digits, formatted, zaloHref }: Props) {
                     : "border-border bg-secondary/40 text-foreground"
                 }`}
               >
-                <span aria-hidden>{m.icon}</span>
                 {m.label}
                 {i === 0 && <span className="text-xs font-semibold">· nổi bật</span>}
               </Link>
