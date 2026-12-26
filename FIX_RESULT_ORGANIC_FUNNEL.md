@@ -121,3 +121,7 @@ Cả 3: 200, không tràn ngang, 0 pageerror.
 
 ## Ảnh
 `/tmp/of/mid_block_m.png` (khối giữa bài, mobile), `/tmp/of/home_fold_m.png` (màn đầu trang chủ).
+
+## Commit
+- Code + file này: `f7cb68a81b9bf5da96a8430b0ac9c15c4f9da17f` trên `feat/organic-sim-funnel-20261227`
+  (đã merge origin/main `aadc88b` trước khi push — không có commit mới trên main). Không push/merge main.
