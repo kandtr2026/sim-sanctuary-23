@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { CalendarDays } from "lucide-react";
 import LeadMagnetCta from "@/components/LeadMagnetCta";
 import LocalServiceLinks from "@/components/LocalServiceLinks";
+import ArticleMidSims from "@/components/blog/ArticleMidSims";
+import { splitAfterSecondH2 } from "@/lib/articleSplit";
 import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { getPostBySlug, getPublishedPosts } from "@/lib/blogPosts";
 import { coverForCategory, TIN_TUC_ARTICLES } from "@/content/tinTucArticles";
@@ -75,6 +77,10 @@ export default async function BlogPostPage({
   const cover = post.cover_image_url
     ? { src: post.cover_image_url, alt: post.title }
     : coverForCategory(post.category, post.slug);
+
+  // Khối "Chọn số đẹp MobiFone" GIỮA bài (task 27/12): tách HTML server-side sau
+  // </h2> thứ 2 (bài < 2 h2 → sau </p> thứ 3). Không có điểm cắt → bài như cũ.
+  const split = splitAfterSecondH2(post.content_html);
 
   // Bài liên quan: ưu tiên bài DB cùng chuyên mục, rồi bài viết cứng cùng
   // chuyên mục, cuối cùng bù bằng bài viết cứng mới nhất. Bài của bot trước đây
@@ -154,15 +160,20 @@ export default async function BlogPostPage({
           {/* Dùng CHUNG hệ typography `.article-prose` (globals.css) với các bài
               viết cứng, nên bài của bot cũng có style cho <table>, <h3>,
               <blockquote> — trước đây chuỗi class inline ở đây chỉ phủ h2/p/ul. */}
-          <div
-            className="article-prose mt-8"
-            // Content is authored exclusively through /admin by trusted site
-            // admins (gated by profiles.is_admin — see supabase/migrations) or by
-            // the blog bot using the same admin account, the same trust level as
-            // the hand-coded tin-tuc/* pages it complements. Never wire this to
-            // unmoderated user input.
-            dangerouslySetInnerHTML={{ __html: post.content_html }}
-          />
+          {/* Content is authored exclusively through /admin by trusted site
+              admins (gated by profiles.is_admin — see supabase/migrations) or by
+              the blog bot using the same admin account, the same trust level as
+              the hand-coded tin-tuc/* pages it complements. Never wire this to
+              unmoderated user input. */}
+          {split ? (
+            <>
+              <div className="article-prose mt-8" dangerouslySetInnerHTML={{ __html: split[0] }} />
+              <ArticleMidSims source={post.slug} />
+              <div className="article-prose" dangerouslySetInnerHTML={{ __html: split[1] }} />
+            </>
+          ) : (
+            <div className="article-prose mt-8" dangerouslySetInnerHTML={{ __html: post.content_html }} />
+          )}
 
           <div className="mt-10">
             <LeadMagnetCta

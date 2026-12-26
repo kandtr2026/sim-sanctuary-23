@@ -247,6 +247,9 @@ export default function MuaSimOdauUyTinPage() {
         số, không cần nhắn tin hỏi giá. Muốn so giá trong một tầm cụ thể trước khi liên hệ, mời Quý
         khách xem <Link href="/sim-gia">SIM theo tầm giá</Link>.
       </p>
+      <p>
+        Xem thêm: <Link href="/sim-tam-hoa">kho sim tam hoa</Link>
+      </p>
 
       <Note tone="info" title="Điều chúng tôi không cam kết">
         Không có nơi bán nào cam kết được rằng một dãy số sẽ mang lại tài lộc hay may mắn. Các nội

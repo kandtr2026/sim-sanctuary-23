@@ -285,6 +285,9 @@ export default async function GiaSimSoDepPage() {
           nên xem như tài sản, cần kiểm tra nguồn gốc thật kỹ.
         </li>
       </ul>
+      <p>
+        Xem thêm: <Link href="/sim-tam-hoa">số tam hoa MobiFone</Link>
+      </p>
 
       <ArticleSimTable
         title="SIM đuôi lộc phát 68 · 86 đang còn hàng"

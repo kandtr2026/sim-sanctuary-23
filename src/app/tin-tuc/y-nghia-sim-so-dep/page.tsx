@@ -50,6 +50,10 @@ export default function TinTucBai1Page() {
               <li><strong>Hài hòa về phong thủy:</strong> Các con số có sự cân bằng giữa âm và dương (số chẵn và số lẻ cân bằng).</li>
               <li><strong>Đầu số kỳ cựu:</strong> Những đầu số cổ như 090, 091, 098 luôn có giá trị cao hơn các đầu số mới.</li>
             </ul>
+            <p className="text-body mt-4 leading-relaxed">
+              Xem thêm:{" "}
+              <Link href="/sim-tam-hoa" className="text-gold hover:underline font-semibold">sim tam hoa</Link>
+            </p>
           </section>
 
           <section className="mb-8">

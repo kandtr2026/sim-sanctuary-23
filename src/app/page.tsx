@@ -188,6 +188,16 @@ export default async function HomePage() {
           initialData={initialData}
           initialTotal={initialTotal}
           initialFacets={initialFacets}
+          belowSearch={
+            // Task 27/12 mục 2: link chữ thật (<a> trong HTML thô) ngay dưới ô tìm
+            // cho cụm "chọn số mobifone" — trỏ hub đầu số (route index, 200, có
+            // trong sitemap).
+            <p className="-mt-1 mb-3 text-sm">
+              <a href="/sim-dau-so" className="font-medium text-gold underline-offset-2 hover:underline">
+                Chọn số MobiFone theo đầu số
+              </a>
+            </p>
+          }
         />
 
         {/* Internal linking — real <a> links in the raw HTML so every money page

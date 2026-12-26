@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { InternalLinkGrid, QuickAnswerBox, SeoCtaBox } from "@/components/seo/SeoBlocks";
+import ArticleMidSims from "@/components/blog/ArticleMidSims";
 
 const PATH = "/lam-lai-sim-mobifone";
 const TITLE = "Làm lại SIM MobiFone ở đâu gần nhất?";
@@ -77,6 +78,10 @@ export default function LamLaiSimMobifonePage() {
               </div>
             ))}
           </section>
+
+          {/* Khối "Chọn số đẹp MobiFone" giữa bài (task 27/12): h2 thứ 2 nằm trong
+              lưới 3 bước ở trên, nên đặt ngay sau lưới — ranh giới gần nhất. */}
+          <ArticleMidSims source="lam-lai-sim-mobifone" className="" />
 
           <section className="space-y-3 text-body">
             <h2 className="text-xl font-bold text-foreground">Khi nào cần làm lại SIM MobiFone ngay?</h2>

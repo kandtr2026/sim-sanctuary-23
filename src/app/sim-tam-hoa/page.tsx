@@ -29,6 +29,14 @@ const DESCRIPTION =
   "Kho sim tam hoa MobiFone với ba số cuối giống nhau: 222, 555, 888, 999. Quý khách xem giá niêm yết ngay cạnh từng số, đăng ký thông tin chính chủ, giao tận nơi HCM.";
 const CANONICAL = `${BASE_URL}/sim-tam-hoa`;
 
+/**
+ * Câu "số thật đang bán" — dùng CHUNG cho meta description và đoạn mở đầu dưới H1
+ * (task 27/12 mục 3: đoạn mở đầu phải có cụm "sim tam hoa" + nói trang có số thật
+ * đang bán, chỉ dùng câu đã có — câu này vốn là meta description của trang).
+ */
+const liveIntro = (count: number, min: number): string =>
+  `${count.toLocaleString("vi-VN")} sim tam hoa MobiFone đuôi 000 đến 999, giá từ ${formatTrieu(min)}, niêm yết cạnh từng số. Đăng ký chính chủ, nhận SIM kiểm tra rồi mới trả tiền, giao tận nơi.`;
+
 export async function generateMetadata(): Promise<Metadata> {
   // Kho tụt dưới ngưỡng → noindex, follow: giữ link equity, không đẩy trang
   // mỏng vào chỉ mục (cùng luật với /sim-nam-sinh/[year]).
@@ -37,9 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const live = count > 0 && min > 0;
   const countText = count.toLocaleString("vi-VN");
   const title = live ? `Sim Tam Hoa MobiFone Giá Từ ${formatTrieu(min)} — ${countText} Số Có Sẵn` : TITLE;
-  const description = live
-    ? `${countText} sim tam hoa MobiFone đuôi 000 đến 999, giá từ ${formatTrieu(min)}, niêm yết cạnh từng số. Đăng ký chính chủ, nhận SIM kiểm tra rồi mới trả tiền, giao tận nơi.`
-    : DESCRIPTION;
+  const description = live ? liveIntro(count, min) : DESCRIPTION;
 
   return {
     title: { absolute: title },
@@ -130,8 +136,8 @@ export default async function SimTamHoaPage() {
               Sim Tam Hoa Mobifone — <span className="text-gold">222, 555, 888, 999</span>
             </h1>
             <p className="mx-auto mb-5 max-w-xl text-sm leading-relaxed text-primary-foreground/85 md:text-base">
-              {stats.count > 0
-                ? `Kho đang còn ${stats.count.toLocaleString("vi-VN")} số tam hoa, giá từ ${formatTrieu(stats.min)}. Giá hiện sẵn cạnh từng số, đăng ký thông tin chính chủ.`
+              {stats.count > 0 && stats.min > 0
+                ? liveIntro(stats.count, stats.min)
                 : "Kho tam hoa đang cập nhật. Quý khách nhắn Zalo để đội ngũ tư vấn báo số vừa về."}
             </p>
             <div className="mx-auto flex max-w-md flex-col justify-center gap-2.5 sm:flex-row">

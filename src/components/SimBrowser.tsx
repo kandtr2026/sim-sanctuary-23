@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, type ReactNode } from "react";
 import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from "@tanstack/react-query";
 import SearchBarAdvanced from "@/components/SearchBarAdvanced";
 import AdvancedFilterSidebar from "@/components/AdvancedFilterSidebar";
@@ -72,7 +72,10 @@ const SimBrowser = ({
   initialData,
   initialTotal,
   initialFacets,
+  belowSearch,
 }: {
+  /** Nội dung chèn ngay dưới hàng ô tìm (trang chủ: link chữ sang /sim-dau-so). */
+  belowSearch?: ReactNode;
   /** 40 SIM đầu trang render sẵn ở build (SSG) — bỏ skeleton ở lần load đầu. */
   initialData?: NormalizedSIM[];
   initialTotal?: number;
@@ -526,6 +529,8 @@ const SimBrowser = ({
                 <SortDropdown value={filters.sortBy} onChange={(value) => updateFilter("sortBy", value)} />
               </div>
             </div>
+
+            {belowSearch}
 
             {/* Mobile (< sm): 1 hàng chip cuộn ngang thay khối mẹo 4 dòng bên dưới —
                 khối đó cùng đoạn mô tả dưới H1 chiếm ~70% màn đầu 390×844. Bấm chip
