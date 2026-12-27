@@ -20,9 +20,14 @@ import { conLink229K } from "@/lib/kho229k";
 // chon so mobi" 136 imp pos 7–8 nhưng 3 click; 86 imp rơi vào /dieu-khoan-su-dung.
 // Title cũ không chứa "chọn số MobiFone" (Suggest: "chọn số mobifone online").
 // Ghi rõ "Đại lý" trong description để không gây hiểu nhầm là trang chính thức.
-const TITLE = "Chọn số MobiFone online – SIM số đẹp giao 30 phút | Cửa hàng Q7";
+// 27/12/2026 (A Khoa duyệt): rút gọn để Google không cắt snippet — title 63 → 57
+// ký tự, meta 204 → 153 ký tự (ngưỡng ~60 / ~155). Bỏ địa chỉ + giờ mở cửa khỏi
+// meta (đã có ở chip Q7 dưới H1 và trang /diem-giao-dich-mobifone-quan-7), giữ
+// "Đại lý", "chọn số MobiFone", quy mô kho và "Cửa hàng Quận 7".
+// openGraph description, canonical, H1 giữ nguyên.
+const TITLE = "Chọn số MobiFone - SIM số đẹp, giao 30 phút | Cửa hàng Q7";
 const DESCRIPTION =
-  "Đại lý chọn số MobiFone online: kho hơn 49.000 SIM số đẹp (tứ quý, tam hoa, thần tài, năm sinh), giá niêm yết công khai. Cửa hàng MobiFone Quận 7: 43A Đường số 9, P. Tân Hưng. T2–T7: 8:00–17:00 (CN nghỉ).";
+  "Đại lý chọn số MobiFone: hơn 49.000 SIM số đẹp, gồm tứ quý, tam hoa, thần tài, năm sinh; giá niêm yết công khai. Cửa hàng Quận 7, giao 30 phút toàn quốc.";
 const CANONICAL = "https://www.chonsomobifone.com/";
 // Chip nổi dưới H1. Repo không có hằng số địa chỉ dùng chung ở dạng "P. Tân Hưng"
 // (các nơi khác viết "Phường Tân Hưng" và là const cục bộ) nên giữ nguyên chữ đã duyệt.

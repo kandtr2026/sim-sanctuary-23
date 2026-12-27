@@ -11,6 +11,7 @@ import { SalesChart } from "@/components/admin/SalesChart";
 import { StatCard } from "@/components/admin/StatCard";
 import { PageVisitsSection } from "@/components/admin/PageVisitsSection";
 import { ConversionsSection } from "@/components/admin/ConversionsSection";
+import { SimCardClicksSection } from "@/components/admin/SimCardClicksSection";
 import { CampaignPerformanceSection } from "@/components/admin/CampaignPerformanceSection";
 import { TikTokShopSection } from "@/components/admin/TikTokShopSection";
 import { ShopeeSummaryCard } from "@/components/admin/ShopeeSummaryCard";
@@ -439,6 +440,7 @@ function AdminDashboardContent() {
             <ProvinceTrafficSection token={token} khachThat={khachThat} reloadSignal={trafficVersion} />
             <PageVisitsSection khachThat={khachThat} reloadSignal={trafficVersion} />
             <ConversionsSection khachThat={khachThat} reloadSignal={trafficVersion} />
+            <SimCardClicksSection token={token} khachThat={khachThat} reloadSignal={trafficVersion} />
             <CampaignPerformanceSection />
             <TrafficExclusionsSection token={token} onChanged={() => setTrafficVersion((v) => v + 1)} />
           </div>
