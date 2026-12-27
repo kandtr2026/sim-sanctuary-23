@@ -154,4 +154,4 @@ notify pgrst, 'reload schema';
 ```
 
 ## Commit
-- SHA: (ghi ở commit tiếp theo)
+- Code + migration + file này: `0e24c54f010a686f153839a6cb5ca51ffbcaff92` trên `feat/organic-funnel-r2-20261227` (đã merge origin/main `eb09703` trước push — không có commit mới trên main). Không push/merge main.
