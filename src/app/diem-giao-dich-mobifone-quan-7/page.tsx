@@ -88,6 +88,14 @@ const FAQ_ITEMS = [
     a: "Có. Đại lý MobiFone Quận 7 — Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng hỗ trợ đổi eSIM, cấp lại SIM, chuẩn hóa thông tin chính chủ và mua SIM số đẹp MobiFone tại quầy. Khách ở Tân Hưng, Him Lam, Phú Mỹ Hưng, Nhà Bè có thể ghé trực tiếp hoặc bấm Google Maps để chỉ đường nhanh.",
   },
   {
+    q: "Đang ở Nguyễn Thị Thập hoặc Huỳnh Tấn Phát, tôi có thể tìm đại lý MobiFone Quận 7 ở đâu?",
+    a: "Bạn có thể tham khảo đại lý MobiFone Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM. Dùng nút Google Maps trên trang để xem đường đi.",
+  },
+  {
+    q: "Ở khu Him Lam, tôi có thể ghé đại lý MobiFone nào?",
+    a: "Bạn có thể tham khảo đại lý MobiFone Viễn Thông Nam Khang tại 43A Đường số 9, Phường Tân Hưng, Quận 7. Đại lý mở cửa từ 8:00 đến 17:00, thứ Hai đến thứ Bảy và nghỉ Chủ nhật. Liên hệ hotline hoặc Zalo 0938.868.868 trước khi ghé.",
+  },
+  {
     q: "Cửa hàng mở cửa những khung giờ nào, Thứ 7 có làm việc không?",
     a: "Điểm giao dịch mở cửa từ Thứ Hai đến Thứ Bảy, 8:00–17:00. Chủ Nhật nghỉ.",
   },
