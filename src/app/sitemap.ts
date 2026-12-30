@@ -59,7 +59,7 @@ const ROUTES: StaticRoute[] = ([
   // sitemap còn trang hub thì không, dù nó có trong Navigation — tức một trang
   // money page vô hình với sitemap.
   { path: "/diem-giao-dich-mobifone-quan-7", changeFrequency: "weekly", priority: 0.9, updated: "2026-12-29T00:00:00+07:00" },
-  { path: "/esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-10-09T00:00:00+07:00" },
+  { path: "/esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-12-30T00:00:00+07:00" },
   { path: "/doi-esim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-12-17T00:00:00+07:00" },
   { path: "/doi-esim-mobifone-quan-7", changeFrequency: "weekly", priority: 0.85, updated: "2026-10-10T00:00:00+07:00" },
   { path: "/lam-lai-sim-mobifone", changeFrequency: "weekly", priority: 0.8, updated: "2026-12-14T00:00:00+07:00" },

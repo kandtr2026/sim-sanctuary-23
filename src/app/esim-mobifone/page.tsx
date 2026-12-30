@@ -3,8 +3,8 @@ import { buildArticle, buildBreadcrumb, BASE_URL } from "@/lib/seo";
 import { InternalLinkGrid, QuickAnswerBox, SeoCtaBox } from "@/components/seo/SeoBlocks";
 
 const PATH = "/esim-mobifone";
-const TITLE = "eSIM MobiFone 2026 — Giá Bao Nhiêu, Kích Hoạt Bao Lâu, Có Nghe Gọi Không?";
-const DESCRIPTION = "Hướng dẫn eSIM MobiFone: dùng 4G/5G, nghe gọi như SIM vật lý, đổi sang máy mới, xử lý mất sóng và điểm hỗ trợ eSIM MobiFone Quận 7.";
+const TITLE = "eSIM MobiFone giá bao nhiêu? Cách đăng ký";
+const DESCRIPTION = "Đổi eSIM MobiFone 25.000đ, hòa mạng mới 100.000đ. Xem cách đăng ký tại cửa hàng hoặc trên My MobiFone và kiểm tra máy hỗ trợ.";
 
 export const revalidate = 3600;
 
@@ -15,15 +15,23 @@ export const metadata: Metadata = {
   openGraph: { type: "article", title: TITLE, description: DESCRIPTION, url: `${BASE_URL}${PATH}` },
 };
 
+// Giá + cách đăng ký: Terra viết 30/12/2026, fact mobifone.vn/esim xem 30/12/2026.
+const PRICE_ROWS: string[][] = [["Loại", "Phí", "Ghi chú"], ["Đổi hoặc thay eSIM", "25.000đ", "Phí cho mỗi eSIM"], ["Hòa mạng mới eSIM trả trước", "100.000đ", "Gồm 25.000đ tiền eSIM và 75.000đ phí hòa mạng"], ["Hòa mạng mới eSIM trả sau", "100.000đ", "Gồm 25.000đ tiền eSIM và 75.000đ phí hòa mạng"]];
+const REGISTER_STORE = ["Đến cửa hàng MobiFone hoặc cửa hàng ủy quyền để đăng ký eSIM.", "Nếu chuyển từ SIM vật lý sang eSIM, mang theo CCCD hoặc hộ chiếu bản chính và chứng minh quyền sở hữu SIM cũ.", "Nên mang theo máy để nhân viên hỗ trợ cài đặt vì có trường hợp không tự quét được mã QR.", "Có thể liên hệ cửa hàng Nam Khang tại 43A Đường số 9, Phường Tân Hưng, Quận 7, TP.HCM; mở cửa T2–T7 từ 8:00 đến 17:00, nghỉ Chủ nhật."];
+const REGISTER_APP = ["Trên ứng dụng My MobiFone, chọn “Đổi eSIM” và gửi yêu cầu.", "Tải ảnh CCCD hoặc hộ chiếu và xác minh danh tính.", "Nhập mã OTP được gửi về số thuê bao.", "Kiểm tra thông tin rồi kích hoạt eSIM trên máy."];
+const CHECK_ITEMS = ["Trên iPhone, vào Cài đặt > Cài đặt chung > Giới thiệu và tìm mục SIM kỹ thuật số hoặc eSIM.", "Trên Android, vào Cài đặt > Mạng di động/Kết nối và tìm “Thêm eSIM”.", "Một số máy hỗ trợ gồm iPhone XS/XR trở lên, Galaxy S24 Ultra, S25, Z Fold7/Flip7, Xiaomi 14T Pro, Xiaomi 15, OPPO Find X8 và Reno14 5G."];
+
 const faqs = [
-  { q: "eSIM MobiFone có nghe gọi được không?", a: "Có. eSIM MobiFone là SIM điện tử gắn trong máy, vẫn nghe gọi, nhắn tin và dùng data 4G/5G như SIM vật lý nếu thiết bị và gói cước hỗ trợ." },
+  { q: "eSIM MobiFone giá bao nhiêu?", a: "Phí đổi hoặc thay eSIM là 25.000đ/eSIM. Hòa mạng mới eSIM trả trước hoặc trả sau có phí 100.000đ, gồm 25.000đ tiền eSIM và 75.000đ phí hòa mạng." },
+  { q: "Mua/làm eSIM MobiFone ở đâu?", a: "Anh/Chị có thể đến cửa hàng MobiFone hoặc cửa hàng ủy quyền; nếu đổi eSIM, Anh/Chị cũng có thể thực hiện trên ứng dụng My MobiFone. Liên hệ Nam Khang qua hotline/Zalo 0938.868.868 để được hỗ trợ." },
+  { q: "eSIM MobiFone có dùng data 4G/5G được không?", a: "Có. eSIM dùng data 4G/5G và nghe gọi như SIM vật lý; có thể dùng với tất cả gói cước trả trước, trả sau, doanh nghiệp và gia đình." },
+  { q: "Lỡ xóa eSIM hoặc mất máy thì sao?", a: "Nếu lỡ xóa eSIM, Anh/Chị có thể quét lại mã QR cũ nếu còn hạn hoặc ra cửa hàng cấp lại mã mới. Nếu mất máy, hãy gọi ngay tổng đài 1556 hoặc 0908144144 để khóa số, sau đó ra cửa hàng đổi sang SIM khác." },
   { q: "eSIM MobiFone kích hoạt bao lâu?", a: "Thông thường việc cấp mã QR và kích hoạt eSIM tại điểm hỗ trợ chỉ mất vài phút. Thời gian thực tế phụ thuộc giấy tờ chính chủ, tình trạng thuê bao và thiết bị của khách hàng." },
-  { q: "eSIM MobiFone giá bao nhiêu?", a: "Chi phí đổi/cấp eSIM áp dụng theo biểu phí hiện hành của nhà mạng hoặc điểm hỗ trợ. Khách hàng nên nhắn Zalo trước để được kiểm tra thủ tục và phí tại thời điểm làm." },
   { q: "Đổi eSIM MobiFone sang máy mới làm thế nào?", a: "Khi đổi máy, khách hàng thường cần cấp lại mã QR eSIM mới. Nên sao lưu dữ liệu, chuẩn bị CCCD chính chủ và liên hệ điểm hỗ trợ MobiFone trước khi xóa eSIM ở máy cũ." },
 ];
 
 const faqJsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) };
-const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-06T11:00:00+07:00", dateModified: "2026-10-06T11:00:00+07:00", image: `${BASE_URL}/share-banner.png` });
+const articleJsonLd = buildArticle({ headline: TITLE, description: DESCRIPTION, path: PATH, datePublished: "2026-10-06T11:00:00+07:00", dateModified: "2026-12-30T08:30:00+07:00", image: `${BASE_URL}/share-banner.png` });
 const breadcrumbJsonLd = buildBreadcrumb([{ name: "Trang chủ", path: "/" }, { name: "eSIM MobiFone", path: PATH }]);
 
 export default function EsimMobifonePage() {
@@ -38,8 +46,48 @@ export default function EsimMobifonePage() {
           </header>
 
           <QuickAnswerBox primaryHref="/doi-esim-mobifone" primaryLabel="Xem cách đổi eSIM" secondaryHref="/doi-esim-mobifone-quan-7" secondaryLabel="Đổi eSIM tại Quận 7">
+            <p>Đổi hoặc thay eSIM MobiFone có phí 25.000đ; hòa mạng mới trả trước hoặc trả sau có phí 100.000đ. Anh/Chị có thể đăng ký tại cửa hàng MobiFone, cửa hàng ủy quyền hoặc tự đổi eSIM trên ứng dụng My MobiFone.</p>
             <p><strong>eSIM MobiFone</strong> là SIM điện tử được kích hoạt bằng mã QR trên thiết bị hỗ trợ eSIM. Sau khi kích hoạt đúng, eSIM vẫn nghe gọi, nhắn tin, nhận OTP ngân hàng và dùng data 4G/5G như SIM vật lý.</p>
           </QuickAnswerBox>
+
+          <section id="gia-esim-mobifone" className="space-y-3 text-body">
+            <h2 className="text-xl font-bold text-foreground">Bảng giá eSIM MobiFone</h2>
+            <div className="overflow-x-auto rounded-xl border border-border">
+              <table className="w-full text-left text-sm">
+                <thead className="bg-muted/50">
+                  <tr>{PRICE_ROWS[0].map((h) => <th key={h} className="p-3 font-semibold text-foreground">{h}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {PRICE_ROWS.slice(1).map((row) => (
+                    <tr key={row[0]} className="border-t border-border">
+                      {row.map((c, i) => <td key={i} className={i === 1 ? "p-3 font-semibold text-primary whitespace-nowrap" : "p-3"}>{c}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-sm text-muted-foreground">Giá theo mobifone.vn ngày 30/12/2026 và có thể thay đổi.</p>
+          </section>
+
+          <section id="cach-dang-ky-esim-mobifone" className="space-y-3 text-body">
+            <h2 className="text-xl font-bold text-foreground">Cách đăng ký, làm eSIM MobiFone</h2>
+            <p>Anh/Chị có thể làm eSIM tại cửa hàng MobiFone, cửa hàng ủy quyền hoặc tự đổi eSIM trên ứng dụng My MobiFone.</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-4">
+                <h3 className="mb-2 font-semibold text-foreground">Tại cửa hàng</h3>
+                <ul className="list-disc space-y-2 pl-5 text-sm leading-6">{REGISTER_STORE.map((t) => <li key={t}>{t}</li>)}</ul>
+              </div>
+              <div className="rounded-xl border border-border bg-card p-4">
+                <h3 className="mb-2 font-semibold text-foreground">Trên app My MobiFone</h3>
+                <ol className="list-decimal space-y-2 pl-5 text-sm leading-6">{REGISTER_APP.map((t) => <li key={t}>{t}</li>)}</ol>
+              </div>
+            </div>
+          </section>
+
+          <section id="kiem-tra-may-ho-tro-esim" className="space-y-3 text-body">
+            <h2 className="text-xl font-bold text-foreground">Cách kiểm tra máy có hỗ trợ eSIM</h2>
+            <ul className="list-disc space-y-2 pl-5 leading-7">{CHECK_ITEMS.map((t) => <li key={t}>{t}</li>)}</ul>
+          </section>
 
           <section className="space-y-3 text-body">
             <h2 className="text-xl font-bold text-foreground">1. Khi nào nên dùng eSIM MobiFone?</h2>
